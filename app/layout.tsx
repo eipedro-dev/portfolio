@@ -1,12 +1,42 @@
 import type { Metadata } from "next";
-import { Boldonse } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/src/components/header";
 import "./globals.css";
 
-const boldonse = Boldonse({
-  variable: "--font-boldonse",
-  weight: "400",
-  subsets: ["latin"],
+const neueHaas = localFont({
+  variable: "--font-neue-haas",
+  src: [
+    {
+      path: "../public/fonts/NeueHaasDisplayLight.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/NeueHaasDisplayLightItalic.woff2",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "../public/fonts/NeueHaasDisplayRoman.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/NeueHaasDisplayRomanItalic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../public/fonts/NeueHaasDisplayMedium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/NeueHaasDisplayBold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -21,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${boldonse.variable} h-full antialiased`}>
+    <html lang="en" className={`${neueHaas.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Header />
         {children}

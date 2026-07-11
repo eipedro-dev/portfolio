@@ -1,9 +1,67 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-neue-haas);
+}
+
 body {
   background: #efefef;
   color: #111827;
+  font-family: var(--font-neue-haas), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* AppearByWords — revela por caractere */
+.abw .abw-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.abw:not(.abw-visible) .abw-char {
+  opacity: 0;
+  transform: translateY(20%);
+}
+
+.abw.abw-visible .abw-char {
+  transition: all 0.45s ease-in-out;
+  transition-delay: calc(50ms * var(--i));
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* AppearTitle — revela linhas de baixo para cima */
+.appear-title:not(.at-visible) > div > * {
+  transform: translateY(100%) skewY(1deg);
+}
+
+.appear-title.at-visible > div > * {
+  transition: transform 0.45s ease-out;
+  transition-delay: calc(50ms * var(--i));
+  transform: translateY(0) skewY(0);
+}
+
+.appear-title-footer {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.appear-title-footer > div > * {
+  display: block;
+}
+
+.appear-title-footer:not(.at-visible) > div > * {
+  transform: translateY(100%) skewY(1deg);
+  opacity: 0;
+}
+
+.appear-title-footer.at-visible > div > * {
+  transition:
+    transform 0.45s ease-out,
+    opacity 0.45s ease-out;
+  transition-delay: calc(100ms * var(--i));
+  transform: translateY(0) skewY(0);
+  opacity: 1;
 }
 
 /* Poppr menu (SplitText chars) */

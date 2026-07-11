@@ -4,12 +4,13 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { site } from "../lib/site";
 
 const LINKS = [
-  { label: "projects", href: "#" },
-  { label: "studio", href: "#" },
-  { label: "journal", href: "#" },
-  { label: "connect", href: "#" },
+  { label: "Home", href: "#" },
+  { label: "Sobre", href: "#" },
+  { label: "Projetos", href: "#" },
+  { label: "Contato", href: "#" },
 ];
 
 // SVG curtain geometry (viewBox 1131 x 861, preserveAspectRatio="none")
@@ -28,9 +29,8 @@ export default function Header() {
   const scope = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuBgRef = useRef<SVGPathElement>(null);
-  const menuLogoRef = useRef<HTMLDivElement>(null);
-  const toggleMenuRef = useRef<HTMLParagraphElement>(null);
-  const toggleCloseRef = useRef<HTMLParagraphElement>(null);
+  const toggleMenuRef = useRef<HTMLSpanElement>(null);
+  const toggleCloseRef = useRef<HTMLSpanElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const linksColRef = useRef<HTMLDivElement>(null);
   const infoColRef = useRef<HTMLDivElement>(null);
@@ -92,8 +92,6 @@ export default function Header() {
       attr: { d: OPEN_FULL },
       ease: "power4.out",
     });
-
-    tl.to(menuLogoRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=0.75");
 
     tl.to(
       infoColRef.current!.querySelectorAll("p, h3, h6"),
@@ -165,13 +163,11 @@ export default function Header() {
       },
     });
 
-    tl.to(menuLogoRef.current, { duration: 0.3, opacity: 0 })
-      .to(links, { duration: 0.3, opacity: 0 }, "<")
-      .to(
-        infoColRef.current!.querySelectorAll("p, h3, h6"),
-        { duration: 0.3, opacity: 0 },
-        "<"
-      );
+    tl.to(links, { duration: 0.3, opacity: 0 }).to(
+      infoColRef.current!.querySelectorAll("p, h3, h6"),
+      { duration: 0.3, opacity: 0 },
+      "<"
+    );
 
     tl.to(
       menuBgRef.current,
@@ -204,39 +200,41 @@ export default function Header() {
 
   return (
     <div ref={scope} className="pointer-events-none fixed inset-0 z-50">
-      {/* Nav logo */}
-      <div className="pointer-events-auto absolute left-8 top-8">
-        <a href="/" className="flex items-center gap-3" aria-label="Pero H — home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-900">
-            <span className="text-[11px] font-bold tracking-tight text-white">
-              PH
-            </span>
-          </span>
+      {/* Top bar: wordmark + pills (stays above the menu overlay) */}
+      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
+        <a
+          href="/"
+          aria-label="Pero H — home"
+          className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 sm:text-[34px]"
+        >
+          PEDRO H
         </a>
-      </div>
 
-      {/* Menu / Close toggle */}
-      <button
-        ref={toggleButtonRef}
-        type="button"
-        onClick={handleToggle}
-        aria-expanded="false"
-        aria-controls="site-menu"
-        className="pointer-events-auto absolute right-8 top-8 z-20 cursor-pointer p-2"
-      >
-        <p
-          ref={toggleMenuRef}
-          className="text-[0.7rem] font-semibold uppercase tracking-[0.25rem] text-[#222225]"
-        >
-          Menu
-        </p>
-        <p
-          ref={toggleCloseRef}
-          className="absolute right-2 top-2 text-[0.7rem] font-semibold uppercase tracking-[0.25rem] text-[#222225] opacity-0"
-        >
-          Close
-        </p>
-      </button>
+        <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
+          <a
+            href="#"
+            className="hidden items-center rounded-full bg-white px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-gray-900 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:inline-flex"
+          >
+            Entre em contato
+          </a>
+          <button
+            ref={toggleButtonRef}
+            type="button"
+            onClick={handleToggle}
+            aria-expanded="false"
+            aria-controls="site-menu"
+            className="relative inline-flex min-w-[96px] cursor-pointer items-center justify-center rounded-full bg-gray-900 px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-white"
+          >
+            <span ref={toggleMenuRef}>Menu</span>
+            <span
+              ref={toggleCloseRef}
+              className="absolute inset-0 flex items-center justify-center opacity-0"
+            >
+              Fechar
+            </span>
+          </button>
+        </div>
+      </header>
 
       {/* Menu overlay */}
       <div
@@ -256,33 +254,20 @@ export default function Header() {
           <path ref={menuBgRef} fill="#f0eeee" d={OPEN_HIDDEN} />
         </svg>
 
-        {/* Menu logo */}
-        <div
-          ref={menuLogoRef}
-          className="absolute left-8 top-8 p-2 opacity-0"
-        >
-          <span className="text-[1.5rem] text-[#222225] [font-family:var(--font-boldonse)]">
-            Pero H<sup className="text-[0.6em]">®</sup>
-          </span>
-        </div>
-
         {/* Info column */}
         <div ref={infoColRef} className="flex flex-1 flex-col justify-end">
           <p className="mb-4 text-[0.7rem] font-semibold uppercase tracking-[0.25rem] text-[#F26522]">
-            Get in touch
+            Entre em contato
           </p>
           <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            hello@peroh.studio
+            {site.email}
           </h3>
           <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            +55 11 99999-9999
+            {site.whatsappNumber}
           </h3>
           <br />
           <h6 className="text-[clamp(1rem,1.25vw,1.5rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            São Paulo, Brazil
-          </h6>
-          <h6 className="text-[clamp(1rem,1.25vw,1.5rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            Available worldwide
+            {site.availability.label}
           </h6>
         </div>
 
@@ -296,7 +281,7 @@ export default function Header() {
               key={link.label}
               href={link.href}
               onClick={handleLinkClick}
-              className="w-max text-[clamp(2.5rem,5vw,5rem)] leading-[1.35] text-[#222225] no-underline [font-family:var(--font-boldonse)]"
+              className="w-max text-[clamp(2.5rem,5vw,5rem)] font-bold uppercase leading-[1.35] tracking-tight text-[#222225] no-underline"
             >
               {link.label}
             </a>
