@@ -4,13 +4,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
-import { site } from "../lib/site";
+import { site, whatsappUrl } from "@/src/lib/site";
+import LinkText from "@/src/components/animation/link-text";
 
 const LINKS = [
-  { label: "Home", href: "#" },
-  { label: "Sobre", href: "#" },
-  { label: "Projetos", href: "#" },
-  { label: "Contato", href: "#" },
+  { label: "Home", href: "/" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Projetos", href: "/projetos" },
+  { label: "Contato", href: "#contato" },
 ];
 
 // SVG curtain geometry (viewBox 1131 x 861, preserveAspectRatio="none")
@@ -34,6 +36,8 @@ export default function Header() {
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const linksColRef = useRef<HTMLDivElement>(null);
   const infoColRef = useRef<HTMLDivElement>(null);
+  const contactBallRef = useRef<HTMLSpanElement>(null);
+  const contactRelsRef = useRef({ relX: 0, relY: 0 });
 
   const stateRef = useRef({ isOpen: false, isAnimating: false });
   const splitsRef = useRef<SplitText[]>([]);
@@ -44,9 +48,9 @@ export default function Header() {
 
       gsap.set(menuBgRef.current, { attr: { d: OPEN_HIDDEN } });
 
-      const links = linksColRef.current!.querySelectorAll("a");
-      splitsRef.current = [...links].map((link) => {
-        const split = new SplitText(link, {
+      const labels = linksColRef.current!.querySelectorAll(".menu-link-label");
+      splitsRef.current = [...labels].map((label) => {
+        const split = new SplitText(label, {
           type: "chars",
           charsClass: "poppr-char",
         });
@@ -198,13 +202,43 @@ export default function Header() {
     closeMenu();
   });
 
+  // Preenchimento do "Entre em contato" nasce do ponto de entrada do cursor
+  const handleContactEnter = contextSafe(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      const pill = e.currentTarget;
+      const ball = contactBallRef.current;
+      if (!ball) return;
+
+      const rect = pill.getBoundingClientRect();
+      const isTop = e.clientY < rect.top + rect.height / 2;
+      const relX =
+        ((e.pageX - (rect.left + window.scrollX)) / rect.width) * 100;
+      const relY = isTop ? 0 : 100;
+
+      contactRelsRef.current = { relX, relY };
+      gsap.set(ball, { top: `${relY}%`, left: `${relX}%` });
+    }
+  );
+
+  const handleContactLeave = contextSafe(() => {
+    const ball = contactBallRef.current;
+    if (!ball) return;
+    const { relX, relY } = contactRelsRef.current;
+    gsap.to(ball, {
+      duration: 0.6,
+      top: `${relY}%`,
+      left: `${relX}%`,
+      ease: "power2.out",
+    });
+  });
+
   return (
     <div ref={scope} className="pointer-events-none fixed inset-0 z-50">
       {/* Top bar: wordmark + pills (stays above the menu overlay) */}
       <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
         <a
           href="/"
-          aria-label="Pero H — home"
+          aria-label="Pedro H — home"
           className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 sm:text-[34px]"
         >
           PEDRO H
@@ -212,10 +246,20 @@ export default function Header() {
 
         <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
           <a
-            href="#"
-            className="hidden items-center rounded-full bg-white px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-gray-900 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:inline-flex"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={handleContactEnter}
+            onMouseLeave={handleContactLeave}
+            className="group relative hidden items-center overflow-hidden rounded-full bg-white px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-gray-900 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:inline-flex"
           >
-            Entre em contato
+            <span className="z-[2] transition-colors duration-[600ms] ease-[cubic-bezier(0.4,0,0.1,1)] group-hover:text-white">
+              Entre em contato
+            </span>
+            <span
+              ref={contactBallRef}
+              className="absolute z-[1] block h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F26522] transition-[width,height] duration-[600ms] ease-[cubic-bezier(0.4,0,0.1,1)] group-hover:h-[22rem] group-hover:w-[22rem]"
+            />
           </a>
           <button
             ref={toggleButtonRef}
@@ -223,9 +267,22 @@ export default function Header() {
             onClick={handleToggle}
             aria-expanded="false"
             aria-controls="site-menu"
-            className="relative inline-flex min-w-[96px] cursor-pointer items-center justify-center rounded-full bg-gray-900 px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-white"
+            className="group relative inline-flex min-w-[96px] cursor-pointer items-center justify-center rounded-full bg-gray-900 px-6 py-3.5 text-[12px] font-medium uppercase tracking-wide text-white"
           >
-            <span ref={toggleMenuRef}>Menu</span>
+            {/* Camada "Menu" com flip 3D no hover */}
+            <span ref={toggleMenuRef} className="block [perspective:400px]">
+              <span className="relative flex flex-col items-center justify-center transition-transform duration-[450ms] ease-[cubic-bezier(0.4,0,0.1,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(90deg)]">
+                <span className="transition-all duration-[450ms] ease-[cubic-bezier(0.4,0,0.1,1)] group-hover:-translate-y-full group-hover:opacity-0">
+                  Menu
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute origin-bottom opacity-0 transition-all duration-[450ms] ease-[cubic-bezier(0.4,0,0.1,1)] [transform:rotateX(-90deg)_translateY(50%)] group-hover:opacity-100"
+                >
+                  Menu
+                </span>
+              </span>
+            </span>
             <span
               ref={toggleCloseRef}
               className="absolute inset-0 flex items-center justify-center opacity-0"
@@ -260,10 +317,19 @@ export default function Header() {
             Entre em contato
           </p>
           <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            {site.email}
+            <a href={`mailto:${site.email}`} className="wave-underline">
+              {site.email}
+            </a>
           </h3>
-          <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            {site.whatsappNumber}
+          <h3 className="mt-2 text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wave-underline"
+            >
+              {site.whatsappNumber}
+            </a>
           </h3>
           <br />
           <h6 className="text-[clamp(1rem,1.25vw,1.5rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
@@ -277,14 +343,17 @@ export default function Header() {
           className="flex flex-[1.5] flex-col justify-end lg:flex-1"
         >
           {LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={handleLinkClick}
-              className="w-max text-[clamp(2.5rem,5vw,5rem)] font-bold uppercase leading-[1.35] tracking-tight text-[#222225] no-underline"
-            >
-              {link.label}
-            </a>
+            <div key={link.label} onClick={handleLinkClick} className="w-max">
+              <LinkText
+                href={link.href}
+                title={link.label}
+                className="text-[clamp(2.5rem,5vw,5rem)] font-bold uppercase leading-[1.35] tracking-tight text-[#222225] no-underline"
+              >
+                <span className="menu-link-label inline-block">
+                  {link.label}
+                </span>
+              </LinkText>
+            </div>
           ))}
         </div>
       </div>

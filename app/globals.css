@@ -64,6 +64,47 @@ body {
   opacity: 1;
 }
 
+/* Underline com varredura em onda no hover */
+.wave-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.wave-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.08em;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.wave-underline:hover::after {
+  animation: wave-underline-sweep 0.8s cubic-bezier(0.4, 0, 0.1, 1) forwards;
+}
+
+@keyframes wave-underline-sweep {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  49.9% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  50% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
 /* Poppr menu (SplitText chars) */
 .poppr-char {
   will-change: transform, opacity;

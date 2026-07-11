@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Header from "@/src/components/header";
+import Header from "@/src/components/Layout/header";
 import "./globals.css";
 
 const neueHaas = localFont({

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import TextRoll from "@/src/components/text-roll";
+import AppearTitle from "@/src/components/animation/appear-title";
 
 const SMALL_IMAGE =
   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090123_74be96d4-9c1b-40cf-932a-96f4f4babed3.png&w=1280&q=85";
@@ -36,10 +37,10 @@ export default function About() {
 
         {/* Heading */}
         <h2 className="mb-12 px-5 text-[clamp(1.5rem,4vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.02em] text-gray-900 sm:mb-16 sm:px-8 lg:mb-28 lg:px-12">
-          Strategy-led creatives, delivering
-          <br className="hidden sm:block" />
-          <span className="sm:hidden"> </span>
-          results in digital and beyond.
+          <AppearTitle>
+            <span className="block">Strategy-led creatives, delivering</span>
+            <span className="block">results in digital and beyond.</span>
+          </AppearTitle>
         </h2>
 
         {/* Mobile / tablet */}

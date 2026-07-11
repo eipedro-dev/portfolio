@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import AppearByWords from "@/src/components/animation/appear-by-words";
 
 type Slide = {
   name: string;
@@ -206,7 +207,7 @@ export default function CaseStudies() {
           </span>
         </div>
         <h2 className="px-5 text-[clamp(1.75rem,7vw,4.2rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:px-8 sm:text-[clamp(2.5rem,5vw,4.2rem)] lg:px-12">
-          Our projects
+          <AppearByWords>Our projects</AppearByWords>
         </h2>
       </div>
 

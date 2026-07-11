@@ -55,7 +55,7 @@ export default function AnimationsPage() {
 
         <section>
           <Label>LinkText — seta desliza no hover</Label>
-          <LinkText href="#" title="ver projetos" className="pl-7 text-[clamp(1.25rem,2vw,2rem)] font-medium text-gray-900">
+          <LinkText href="#" title="ver projetos" className="w-max text-[clamp(1.25rem,2vw,2rem)] font-medium text-gray-900">
             Ver projetos
           </LinkText>
         </section>
