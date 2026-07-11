@@ -3,7 +3,7 @@ export const site = {
   brand: "PEDRO H",
   tagline: "Web Developer",
   // TODO: troque pelo seu número real (código do país + DDD + número)
-  whatsappNumber: "5534999646334",
+  whatsappNumber: "(34) 9 9964-6334",
   email:"pedrohdev01@gmail.com",
   whatsappMessage:
     "Olá, Pedro! Vi seu site e quero conversar sobre um projeto.",
@@ -14,4 +14,4 @@ export const site = {
   city: "Uberlândia, Brazil",
   };
 
-export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`;
+export const whatsappUrl = `https://wa.me/5534999646334?text=${encodeURIComponent(site.whatsappMessage)}`;

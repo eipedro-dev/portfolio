@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/src/components/Layout/header";
+import PageTransition from "@/src/components/Layout/page-transition";
 import "./globals.css";
 
 const neueHaas = localFont({
@@ -55,6 +56,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Header />
         {children}
+        <PageTransition />
       </body>
     </html>
   );

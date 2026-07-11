@@ -6,6 +6,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { site, whatsappUrl } from "@/src/lib/site";
 import LinkText from "@/src/components/animation/link-text";
+import WaveLink from "@/src/components/animation/wave-link";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -317,19 +318,12 @@ export default function Header() {
             Entre em contato
           </p>
           <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            <a href={`mailto:${site.email}`} className="wave-underline">
-              {site.email}
-            </a>
+            <WaveLink href={`mailto:${site.email}`}>{site.email}</WaveLink>
           </h3>
           <h3 className="mt-2 text-[clamp(1.5rem,3vw,3rem)] font-[450] leading-[1.35] tracking-[-0.02em]">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="wave-underline"
-            >
+            <WaveLink href={whatsappUrl} target>
               {site.whatsappNumber}
-            </a>
+            </WaveLink>
           </h3>
           <br />
           <h6 className="text-[clamp(1rem,1.25vw,1.5rem)] font-[450] leading-[1.35] tracking-[-0.02em]">

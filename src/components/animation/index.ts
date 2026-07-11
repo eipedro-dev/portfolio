@@ -6,3 +6,4 @@ export { default as InfiniteText } from "@/src/components/animation/infinite-tex
 export { default as LinkText } from "@/src/components/animation/link-text";
 export { default as PerspectiveText } from "@/src/components/animation/perspective-text";
 export { default as TextOpacity } from "@/src/components/animation/text-opacity";
+export { default as WaveLink } from "@/src/components/animation/wave-link";
