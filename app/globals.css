@@ -6,6 +6,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Poppr menu (SplitText chars) */
+.poppr-char {
+  will-change: transform, opacity;
+}
+
 /* Projects slider (SplitText lines) */
 .projects-slider .line {
   position: relative;

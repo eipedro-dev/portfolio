@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Boldonse } from "next/font/google";
+import Header from "@/src/components/header";
 import "./globals.css";
+
+const boldonse = Boldonse({
+  variable: "--font-boldonse",
+  weight: "400",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Pero H — Web Developer",
@@ -13,8 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${boldonse.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
