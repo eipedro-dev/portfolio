@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
@@ -29,6 +30,7 @@ const CLOSE_BULGE = `M${W},350 Q${CX},130 0,350 L0,${H} L${W},${H} Z`;
 const CLOSE_HIDDEN = `M${W},${H} Q${CX},${H} 0,${H} L0,${H} L${W},${H} Z`;
 
 export default function Header() {
+  const pathname = usePathname();
   const scope = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuBgRef = useRef<SVGPathElement>(null);
@@ -202,6 +204,43 @@ export default function Header() {
     stateRef.current.isOpen = false;
     closeMenu();
   });
+
+  // Ao trocar de rota (enquanto a transição de página cobre a tela),
+  // fecha o menu instantaneamente para a página nova chegar limpa.
+  useEffect(() => {
+    if (!stateRef.current.isOpen && !stateRef.current.isAnimating) return;
+
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    gsap.killTweensOf([
+      menuBgRef.current,
+      toggleMenuRef.current,
+      toggleCloseRef.current,
+      ...splitsRef.current.flatMap((s) => s.chars),
+    ]);
+
+    menu.style.pointerEvents = "none";
+    menu.style.visibility = "hidden";
+    menu.setAttribute("aria-hidden", "true");
+    toggleButtonRef.current?.setAttribute("aria-expanded", "false");
+
+    gsap.set(menuBgRef.current, { attr: { d: OPEN_HIDDEN } });
+    splitsRef.current.forEach((split) => {
+      gsap.set(split.chars, { opacity: 0, x: "150%" });
+    });
+    gsap.set(linksColRef.current!.querySelectorAll("a"), { opacity: 1 });
+    gsap.set(infoColRef.current!.querySelectorAll("p, h3, h6"), {
+      opacity: 0,
+      y: 100,
+    });
+    gsap.set(toggleMenuRef.current, { opacity: 1 });
+    gsap.set(toggleCloseRef.current, { opacity: 0 });
+
+    stateRef.current.isOpen = false;
+    stateRef.current.isAnimating = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   // Preenchimento do "Entre em contato" nasce do ponto de entrada do cursor
   const handleContactEnter = contextSafe(
