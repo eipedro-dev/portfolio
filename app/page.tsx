@@ -5,6 +5,7 @@ import Services from "@/src/components/services";
 import CaseStudies from "@/src/components/case-studies";
 import Tools from "@/src/components/tools";
 import Partners from "@/src/components/partners";
+import Contact from "@/src/components/contact";
 import Footer from "@/src/components/Layout/footer";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <About />
       <Tools />
       <Partners />
+      <Contact />
       <Footer />
     </main>
   );

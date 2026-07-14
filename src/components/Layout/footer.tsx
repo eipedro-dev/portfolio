@@ -33,7 +33,7 @@ const COLUMNS: {
 
 export default function Footer() {
   return (
-    <footer id="contato" className="bg-[#111111] lg:mt-20 rounded-tl-[4rem] rounded-tr-[4rem] px-3 pt-16 sm:px-6 lg:pt-24">
+    <footer className="bg-[#111111] lg:mt-20 rounded-tl-[4rem] rounded-tr-[4rem] px-3 pt-16 sm:px-6 lg:pt-24">
       <div className="mx-auto max-w-360">
         {/* Card */}
         <div className="rounded-3xl bg-white p-8 shadow-[0_2px_16px_rgba(0,0,0,0.04)] sm:p-12 lg:p-14">
