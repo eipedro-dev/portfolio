@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import AppearTitle from "@/src/components/animation/appear-title";
+import SectionBadge from "@/src/components/section-badge";
 
 const SERVICES = [
   {
@@ -38,9 +39,7 @@ export default function Services() {
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left: label + heading + subtitle */}
         <div>
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-            04 — Serviços
-          </p>
+          <SectionBadge number="3" label="Serviços" className="mb-6" />
           <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Estratégia, design</span>

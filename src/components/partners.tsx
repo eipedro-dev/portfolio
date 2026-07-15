@@ -1,5 +1,6 @@
 import AppearTitle from "@/src/components/animation/appear-title";
 import ButtonLink from "@/src/components/animation/button-link";
+import SectionBadge from "@/src/components/section-badge";
 
 function UsersIcon() {
   return (
@@ -66,9 +67,7 @@ export default function Partners() {
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left: label + heading + subtitle */}
         <div className="flex flex-col justify-center">
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-            08 — Parceiros
-          </p>
+          <SectionBadge number="6" label="Parceiros" className="mb-6" />
           <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Ninguém constrói</span>

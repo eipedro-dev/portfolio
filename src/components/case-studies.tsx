@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import AppearByWords from "@/src/components/animation/appear-by-words";
+import SectionBadge from "@/src/components/section-badge";
 
 type Slide = {
   name: string;
@@ -198,14 +199,11 @@ export default function CaseStudies() {
     <section ref={scope} className="bg-[#F5F5F5]">
       {/* Section header */}
       <div className="mx-auto max-w-[1440px] pb-10 pt-16 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-28">
-        <div className="mb-6 flex items-center gap-3 px-5 sm:mb-8 sm:px-8 lg:px-12">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-[11px] font-semibold text-white sm:h-7 sm:w-7 sm:text-[12px]">
-            2
-          </span>
-          <span className="rounded-full border border-gray-300 px-3 py-1 text-[12px] font-medium text-gray-900 sm:px-4 sm:py-1.5 sm:text-[13px]">
-            Featured client work
-          </span>
-        </div>
+        <SectionBadge
+          number="2"
+          label="Featured client work"
+          className="mb-6 px-5 sm:mb-8 sm:px-8 lg:px-12"
+        />
         <h2 className="px-5 text-[clamp(1.75rem,7vw,4.2rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:px-8 sm:text-[clamp(2.5rem,5vw,4.2rem)] lg:px-12">
           <AppearByWords>Our projects</AppearByWords>
         </h2>

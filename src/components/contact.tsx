@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { site, whatsappUrl } from "@/src/lib/site";
 import AppearTitle from "@/src/components/animation/appear-title";
 import ProjectFormModal from "@/src/components/project-form-modal";
+import SectionBadge from "@/src/components/section-badge";
 
 // TODO: trocar por um retrato real (B&W). Placeholder reaproveitando um asset existente.
 const PORTRAIT =
@@ -120,9 +121,7 @@ export default function Contact() {
 
         {/* Right: heading + channels */}
         <div className="flex flex-col justify-center">
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-            11 — Contato
-          </p>
+          <SectionBadge number="7" label="Contato" className="mb-6" />
           <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Tem um projeto em</span>
@@ -142,7 +141,7 @@ export default function Contact() {
                 href={channel.href}
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noopener noreferrer" : undefined}
-                className="group flex items-center justify-between gap-4 border-b border-gray-200 py-5"
+                className="group flex items-center justify-between gap-4 border-b border-gray-200 px-4 py-5 transition-colors duration-300 hover:bg-gray-100"
               >
                 <div>
                   <p className="text-[16px] font-semibold text-gray-900 transition-colors duration-300 group-hover:text-[#F26522]">
@@ -152,7 +151,7 @@ export default function Contact() {
                     {channel.desc}
                   </p>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-gray-900 group-hover:bg-gray-900 group-hover:text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-[#F26522] group-hover:bg-[#F26522] group-hover:text-white">
                   <channel.icon />
                 </span>
               </a>

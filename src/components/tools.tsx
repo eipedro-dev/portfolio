@@ -1,4 +1,5 @@
 import AppearTitle from "@/src/components/animation/appear-title";
+import SectionBadge from "@/src/components/section-badge";
 
 const COLUMNS = [
   {
@@ -44,9 +45,7 @@ export default function Tools() {
         {/* Header */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
           <div>
-            <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-              06 — Ferramentas
-            </p>
+            <SectionBadge number="5" label="Ferramentas" className="mb-6" />
             <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
               <AppearTitle>
                 <span className="block">Como eu construo</span>

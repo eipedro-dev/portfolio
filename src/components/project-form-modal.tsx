@@ -130,7 +130,7 @@ export default function ProjectFormModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex w-full items-center justify-between gap-4 border-b border-gray-200 py-5 text-left"
+        className="group flex w-full items-center justify-between gap-4 border-b border-gray-200 px-4 py-5 text-left transition-colors duration-300 hover:bg-gray-100"
       >
         <div>
           <p className="text-[16px] font-semibold text-gray-900 transition-colors duration-300 group-hover:text-[#F26522]">
@@ -140,7 +140,7 @@ export default function ProjectFormModal() {
             Preencha e eu entro em contato
           </p>
         </div>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-gray-900 group-hover:bg-gray-900 group-hover:text-white">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-[#F26522] group-hover:bg-[#F26522] group-hover:text-white">
           <IconForm />
         </span>
       </button>

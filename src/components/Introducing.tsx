@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import TextRoll from "@/src/components/text-roll";
 import AppearTitle from "@/src/components/animation/appear-title";
+import SectionBadge from "@/src/components/section-badge";
 
 const SMALL_IMAGE =
   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090123_74be96d4-9c1b-40cf-932a-96f4f4babed3.png&w=1280&q=85";
@@ -26,14 +27,11 @@ export default function Introducing() {
     <section className="overflow-hidden bg-white pb-12 pt-16 sm:pb-16 sm:pt-20 lg:pb-24 lg:pt-32">
       <div className="mx-auto max-w-[1440px]">
         {/* Badge row */}
-        <div className="mb-6 flex items-center gap-3 px-5 sm:mb-8 sm:px-8 lg:px-12">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-[11px] font-semibold text-white sm:h-7 sm:w-7 sm:text-[12px]">
-            1
-          </span>
-          <span className="rounded-full border border-gray-200 px-3 py-1 text-[12px] font-medium text-gray-900 sm:px-4 sm:py-1.5 sm:text-[13px]">
-            Introducing Pero H
-          </span>
-        </div>
+        <SectionBadge
+          number="1"
+          label="Introducing Pero H"
+          className="mb-6 px-5 sm:mb-8 sm:px-8 lg:px-12"
+        />
 
         {/* Heading */}
         <h2 className="mb-12 px-5 text-[clamp(1.5rem,4vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.02em] text-gray-900 sm:mb-16 sm:px-8 lg:mb-28 lg:px-12">

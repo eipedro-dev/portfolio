@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import AppearTitle from "@/src/components/animation/appear-title";
+import SectionBadge from "@/src/components/section-badge";
 
 // TODO: trocar por um retrato real (B&W). Placeholder reaproveitando um asset existente.
 const PORTRAIT =
@@ -18,6 +19,12 @@ export default function About() {
       className="bg-[#111111] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px]">
+        <SectionBadge
+          number="4"
+          label="Minha história"
+          variant="dark"
+          className="mb-8"
+        />
         <h2 className="mb-12 text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-tight text-white sm:mb-16">
           <AppearTitle>
             <span className="block">O caminho até aqui não foi linear.</span>
