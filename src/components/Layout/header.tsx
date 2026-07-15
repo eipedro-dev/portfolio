@@ -77,7 +77,7 @@ const SOCIALS = [
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Sobre", href: "/sobre" },
-  { label: "Serviços", href: "/servicos" },
+  { label: "Serviços", href: "/services" },
   { label: "Projetos", href: "/projetos" },
   { label: "Contato", href: "#contato" },
 ];

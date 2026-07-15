@@ -7,22 +7,27 @@ import SectionBadge from "@/src/components/section-badge";
 
 const SERVICES = [
   {
+    slug: "landing-pages",
     title: "Landing Pages",
     desc: "Páginas criadas para transformar visitantes em clientes. Estrutura, copy e design trabalhados juntos para levar o visitante exatamente onde você quer.",
   },
   {
+    slug: "sites-institucionais",
     title: "Sites Institucionais",
     desc: "Presença digital sólida e profissional. Um site que comunica autoridade, organiza sua informação e passa confiança para quem chega.",
   },
   {
+    slug: "e-commerces",
     title: "E-commerces",
     desc: "Lojas virtuais pensadas para vender. Navegação fluida, checkout sem fricção e uma experiência que acompanha o cliente até a compra.",
   },
   {
+    slug: "branding",
     title: "Branding",
     desc: "Identidade visual com estratégia por trás. Marca, posicionamento e sistema visual que fazem seu negócio ser lembrado.",
   },
   {
+    slug: "projetos-personalizados",
     title: "Projetos Personalizados",
     desc: "Cada desafio pede uma solução sob medida. Se o seu projeto foge do comum, a gente desenha o caminho juntos.",
   },
@@ -109,7 +114,7 @@ export default function Services() {
                         {service.desc}
                       </p>
                       <a
-                        href="#contato"
+                        href={`/services/${service.slug}`}
                         className="group mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-gray-900 transition-colors duration-300 hover:text-[#F26522]"
                       >
                         Saiba mais

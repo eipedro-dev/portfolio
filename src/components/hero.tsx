@@ -10,7 +10,27 @@ import {
 } from "shaders/react";
 import TextRoll from "@/src/components/text-roll";
 
-export default function Hero() {
+interface HeroProps {
+  /** Rótulo pequeno acima do título */
+  label?: string;
+  /** Título principal (headline) */
+  headline?: string;
+  /** Texto do botão primário */
+  ctaLabel?: string;
+  /** Destino do botão primário */
+  ctaHref?: string;
+}
+
+/**
+ * Hero com fundo shader animado (WebGPU). Parametrizável — os defaults
+ * reproduzem a Home; as demais páginas passam seus próprios textos.
+ */
+export default function Hero({
+  label = "Designer e estrategista.",
+  headline = "Construo projetos com design limpo e estratégia precisa para impor autoridade e gerar resultado.",
+  ctaLabel = "Ver projetos",
+  ctaHref = "#projects",
+}: HeroProps) {
   return (
     <section className="relative flex min-h-dvh flex-col bg-[#EFEFEF]">
       {/* Animated shader background */}
@@ -51,17 +71,17 @@ export default function Hero() {
       {/* Hero content */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
         <p className="mb-5 text-[13px] tracking-wide text-gray-900 sm:mb-8 sm:text-[14px]">
-          Designer e estrategista.
+          {label}
         </p>
         <h1 className="text-[clamp(1.75rem,7vw,12rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:text-[clamp(2.5rem,5vw,12rem)]">
-          Construo projetos com design limpo e estratégia precisa para impor autoridade e gerar resultado.
+          {headline}
         </h1>
         <div className="mt-8 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:gap-5">
           <a
-            href="#projects"
+            href={ctaHref}
             className="group flex w-fit cursor-pointer items-center gap-3 rounded-full bg-[#F26522] py-2 pl-5 pr-2 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] sm:pl-6 sm:text-[14px]"
           >
-            <TextRoll>Ver projetos</TextRoll>
+            <TextRoll>{ctaLabel}</TextRoll>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#F26522] transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-rotate-45 sm:h-8 sm:w-8">
               <ArrowRight size={14} aria-hidden="true" />
             </span>
