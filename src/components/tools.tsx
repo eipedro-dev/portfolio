@@ -45,7 +45,7 @@ export default function Tools() {
         {/* Header */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
           <div>
-            <SectionBadge number="5" label="Ferramentas" className="mb-6" />
+            <SectionBadge number="2" label="Ferramentas" className="mb-6" />
             <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
               <AppearTitle>
                 <span className="block">Como eu construo</span>

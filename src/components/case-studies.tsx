@@ -196,11 +196,11 @@ export default function CaseStudies() {
   );
 
   return (
-    <section ref={scope} className="bg-[#F5F5F5]">
+    <section ref={scope} className="bg-white">
       {/* Section header */}
       <div className="mx-auto max-w-[1440px] pb-10 pt-16 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-28">
         <SectionBadge
-          number="2"
+          number="3"
           label="Featured client work"
           className="mb-6 px-5 sm:mb-8 sm:px-8 lg:px-12"
         />

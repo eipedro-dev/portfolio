@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="grow">
+    <main className="grow bg-white">
       <Hero
         label="Projetos"
         headline="Trabalhos que unem design limpo e estratégia precisa."

@@ -20,7 +20,7 @@ export default function About() {
     >
       <div className="mx-auto max-w-[1440px]">
         <SectionBadge
-          number="4"
+          number="1"
           label="Minha história"
           variant="dark"
           className="mb-8"

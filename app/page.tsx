@@ -10,14 +10,14 @@ import Footer from "@/src/components/Layout/footer";
 
 export default function Home() {
   return (
-    <main className="grow">
+    <main className="grow bg-white">
       <Hero />
-      <Introducing />
-      <CaseStudies />
-      <Services />
       <About />
       <Tools />
+      <CaseStudies />
+      <Services />
       <Partners />
+      <Introducing />
       <Contact />
       <Footer />
     </main>

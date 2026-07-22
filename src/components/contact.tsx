@@ -121,7 +121,7 @@ export default function Contact() {
 
         {/* Right: heading + channels */}
         <div className="flex flex-col justify-center">
-          <SectionBadge number="7" label="Contato" className="mb-6" />
+          <SectionBadge number="6" label="Contato" className="mb-6" />
           <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Tem um projeto em</span>

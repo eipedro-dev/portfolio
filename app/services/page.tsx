@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="grow">
+    <main className="grow bg-white">
       <Hero
         label="Serviços"
         headline="Design e estratégia para negócios que querem se destacar."

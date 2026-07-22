@@ -44,7 +44,7 @@ export default function Services() {
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left: label + heading + subtitle */}
         <div>
-          <SectionBadge number="3" label="Serviços" className="mb-6" />
+          <SectionBadge number="4" label="Serviços" className="mb-6" />
           <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Estratégia, design</span>

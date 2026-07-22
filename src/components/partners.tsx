@@ -62,12 +62,12 @@ export default function Partners() {
   return (
     <section
       id="parceiros"
-      className="bg-[#EFEFEF] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
     >
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left: label + heading + subtitle */}
         <div className="flex flex-col justify-center">
-          <SectionBadge number="6" label="Parceiros" className="mb-6" />
+          <SectionBadge number="5" label="Parceiros" className="mb-6" />
           <h2 className="text-[clamp(1.75rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-gray-900">
             <AppearTitle>
               <span className="block">Ninguém constrói</span>

@@ -30,6 +30,13 @@ export default function TextOpacity({
       if (!element) return;
 
       const split = new SplitText(element, { type: "words" });
+
+      // Acessibilidade: sem animação, texto legível de imediato.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(split.words, { opacity: 1 });
+        return () => split.revert();
+      }
+
       split.words.forEach((word) => gsap.set(word, { opacity: 0 }));
 
       gsap.fromTo(
