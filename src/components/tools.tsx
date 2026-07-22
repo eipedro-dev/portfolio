@@ -4,33 +4,26 @@ import SectionBadge from "@/src/components/section-badge";
 const COLUMNS = [
   {
     title: "Design & Identidade",
-    items: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Branding"],
+    items: ["Figma"],
   },
   {
     title: "Desenvolvimento Web",
     items: [
-      "Framer",
-      "Webflow",
       "WordPress",
-      "Elementor",
-      "WooCommerce",
       "Next.js",
       "React",
       "Tailwind CSS",
       "HTML & CSS",
+      "NodeJS",
+      "JavaScript",
+      "TypeScript"
     ],
-  },
-  {
-    title: "Estratégia & Negócios",
-    items: ["Estratégia de marca", "Posicionamento", "Arquitetura de informação"],
   },
   {
     title: "IA Aplicada",
     items: [
       "IA no desenvolvimento",
-      "IA na criação de conteúdo",
       "Automação de processos",
-      "Fluxos inteligentes",
     ],
   },
 ];

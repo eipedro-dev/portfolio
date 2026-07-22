@@ -2,7 +2,7 @@ import Hero from "@/src/components/hero";
 import Introducing from "@/src/components/Introducing";
 import About from "@/src/components/about";
 import Services from "@/src/components/services";
-import CaseStudies from "@/src/components/case-studies";
+import Projects from "@/src/components/project";
 import Tools from "@/src/components/tools";
 import Partners from "@/src/components/partners";
 import Contact from "@/src/components/contact";
@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <About />
       <Tools />
-      <CaseStudies />
+      <Projects />
       <Services />
       <Partners />
       <Introducing />

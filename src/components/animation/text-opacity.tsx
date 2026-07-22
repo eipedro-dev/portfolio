@@ -26,8 +26,21 @@ export default function TextOpacity({
   useGSAP(
     () => {
       gsap.registerPlugin(ScrollTrigger, SplitText);
+
+      // Exposição p/ depuração no DevTools (apenas em desenvolvimento)
+      if (process.env.NODE_ENV === "development") {
+        (window as unknown as Record<string, unknown>).gsap = gsap;
+        (window as unknown as Record<string, unknown>).ScrollTrigger =
+          ScrollTrigger;
+      }
+
       const element = containerRef.current;
       if (!element) return;
+
+      // Resolve o seletor contra o document — dentro de um gsap.context
+      // com `scope`, strings passadas ao ScrollTrigger seriam buscadas
+      // DENTRO do scope (e o trigger costuma ser um ancestral).
+      const triggerEl = (trigger && document.querySelector(trigger)) || null;
 
       const split = new SplitText(element, { type: "words" });
 
@@ -58,9 +71,9 @@ export default function TextOpacity({
           yPercent: 0,
           z: 0,
           scrollTrigger: {
-            trigger: trigger ?? element,
-            start: trigger ? "top top" : "top 85%",
-            end: trigger ? "bottom bottom" : "bottom 55%",
+            trigger: triggerEl ?? element,
+            start: triggerEl ? "top top" : "top 85%",
+            end: triggerEl ? "bottom bottom" : "bottom 55%",
             scrub: true,
             invalidateOnRefresh: true,
           },

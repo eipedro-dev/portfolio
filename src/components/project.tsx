@@ -65,7 +65,7 @@ function createMediaElement(slide: Slide, index: number) {
   return img;
 }
 
-export default function CaseStudies() {
+export default function Projects() {
   const scope = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -197,18 +197,6 @@ export default function CaseStudies() {
 
   return (
     <section ref={scope} className="bg-white">
-      {/* Section header */}
-      <div className="mx-auto max-w-[1440px] pb-10 pt-16 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-28">
-        <SectionBadge
-          number="3"
-          label="Featured client work"
-          className="mb-6 px-5 sm:mb-8 sm:px-8 lg:px-12"
-        />
-        <h2 className="px-5 text-[clamp(1.75rem,7vw,4.2rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:px-8 sm:text-[clamp(2.5rem,5vw,4.2rem)] lg:px-12">
-          <AppearByWords>Our projects</AppearByWords>
-        </h2>
-      </div>
-
       {/* Fullscreen scroll slider */}
       <div className="projects-slider relative h-svh w-full overflow-hidden bg-[#0f0f0f]">
         {/* Media stack */}
@@ -216,10 +204,23 @@ export default function CaseStudies() {
         {/* Dark overlay for legibility */}
         <div className="pointer-events-none absolute inset-0 bg-black/35" />
 
+        {/* Section header — fixo durante todo o pin do slider */}
+        <div className="pointer-events-none absolute left-0 top-20 z-10 w-full px-5 sm:px-8 lg:left-12 lg:top-28 lg:w-auto lg:px-0">
+          <SectionBadge
+            number="3"
+            label="Projetos em destaque"
+            variant="dark"
+            className="mb-4"
+          />
+          <h2 className="text-[clamp(1.4rem,2.6vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.02em] text-white">
+            <AppearByWords>Meus projetos</AppearByWords>
+          </h2>
+        </div>
+
         {/* Title */}
         <div
           ref={titleRef}
-          className="absolute left-0 top-24 w-full px-5 sm:px-8 lg:left-12 lg:top-1/2 lg:w-1/2 lg:-translate-y-1/2 lg:px-0"
+          className="absolute left-0 top-52 w-full px-5 sm:px-8 lg:left-12 lg:top-1/2 lg:w-1/2 lg:-translate-y-1/2 lg:px-0"
         />
 
         {/* Indicator */}

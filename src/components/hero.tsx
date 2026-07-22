@@ -19,6 +19,8 @@ interface HeroProps {
   ctaLabel?: string;
   /** Destino do botão primário */
   ctaHref?: string;
+  /** Parágrafo de descrição */
+  paragraph?: string;
 }
 
 /**
@@ -26,8 +28,9 @@ interface HeroProps {
  * reproduzem a Home; as demais páginas passam seus próprios textos.
  */
 export default function Hero({
-  label = "Designer e estrategista.",
-  headline = "Construo projetos com design limpo e estratégia precisa para impor autoridade e gerar resultado.",
+  label = "Desenvolvedor Front-end",
+  headline = "PEDRO HENRIQUE",
+  paragraph = "Crio ambientes digitais imersivos que elevam sua presença virtual. Junte se a mim na redefinição da inretação digital.",
   ctaLabel = "Ver projetos",
   ctaHref = "#projects",
 }: HeroProps) {
@@ -76,6 +79,9 @@ export default function Hero({
         <h1 className="text-[clamp(1.75rem,7vw,12rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:text-[clamp(2.5rem,5vw,12rem)]">
           {headline}
         </h1>
+        <p className="mt-5 max-w-[600px] text-[13px] leading-[1.6] text-gray-900 sm:mt-8 sm:text-[14px]">
+          {paragraph}
+        </p>
         <div className="mt-8 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:gap-5">
           <a
             href={ctaHref}
