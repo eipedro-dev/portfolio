@@ -76,7 +76,7 @@ const SOCIALS = [
 
 const LINKS = [
   { label: "Home", href: "/" },
-  { label: "Sobre", href: "/sobre" },
+  { label: "Sobre", href: "/#sobre" },
   { label: "Serviços", href: "/services" },
   { label: "Projetos", href: "/projetos" },
   { label: "Contato", href: "#contato" },
@@ -340,16 +340,17 @@ export default function Header() {
   return (
     <div ref={scope} className="pointer-events-none fixed inset-0 z-50">
       {/* Top bar: wordmark + pills (stays above the menu overlay) */}
-      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
-        <a
-          href="/"
-          aria-label="Pedro H — home"
-          className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 sm:text-[34px]"
-        >
-          PEDRO H
-        </a>
+      <header className="absolute left-0 right-0 top-0 z-20 py-5 lg:py-7">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <a
+            href="/"
+            aria-label="Pedro H — home"
+            className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 sm:text-[34px]"
+          >
+            PEDRO H
+          </a>
 
-        <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
+          <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -395,6 +396,7 @@ export default function Header() {
               Fechar
             </span>
           </button>
+          </div>
         </div>
       </header>
 

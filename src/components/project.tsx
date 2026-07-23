@@ -17,32 +17,22 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    name: "Narrativ",
-    title:
-      "Winner of Site of the Month 2025 — an interactive 3D showcase driving record engagement.",
-    type: "video",
-    src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260516_122702_390f5305-8719-41d5-ae80-d23ab3796c28.mp4",
-  },
-  {
-    name: "Luminar",
-    title:
-      "Transforming a dated platform into a conversion-focused brand experience.",
-    type: "video",
-    src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260516_123323_f909c2b8-ff6c-4edf-882b-8ebcdbe389b5.mp4",
-  },
-  {
-    name: "Atlas",
-    title:
-      "A modular design system powering a fintech rebrand across web and product.",
+    name: "Dashboard Tasked",
+    title: "Dashboard de gestão de projetos e tarefas.",
     type: "image",
-    src: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090123_74be96d4-9c1b-40cf-932a-96f4f4babed3.png&w=1280&q=85",
+    src: "/projetos/design/mockup-DashboardTasked.webp",
   },
   {
-    name: "Meridian",
-    title:
-      "An editorial e-commerce experience where storytelling meets seamless checkout.",
+    name: "Marcos Paulo",
+    title: "Portfólio de fotógrafo com galeria elegante e responsiva.",
     type: "image",
-    src: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090133_c157d30b-a99a-4477-bec1-a446149ec3f2.png&w=1280&q=85",
+    src: "/projetos/marcosFotografo/mockup-MarcosP.webp",
+  },
+  {
+    name: "Donna Coffee",
+    title: "Site de cafeteria com história, cardápio e reserva de mesas.",
+    type: "image",
+    src: "/projetos/donnacoffee/mockup-DonnaCoffe.webp",
   },
 ];
 

@@ -5,9 +5,7 @@ import ProjectFormModal from "@/src/components/project-form-modal";
 import SectionBadge from "@/src/components/section-badge";
 
 // TODO: trocar por um retrato real (B&W). Placeholder reaproveitando um asset existente.
-const PORTRAIT =
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090133_c157d30b-a99a-4477-bec1-a446149ec3f2.png&w=1280&q=85";
-
+const PORTRAIT = '/sobre/retrato.webp';
 function IconWhatsApp() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -61,8 +59,8 @@ const CHANNELS = [
   },
   {
     title: "Instagram",
-    desc: "@eipedro.site",
-    href: "https://www.instagram.com/eipedro.site/",
+    desc: "@eipedro.hen",
+    href: "https://www.instagram.com/eipedro.hen/",
     icon: IconInstagram,
     external: true,
   },

@@ -110,10 +110,7 @@ export const SERVICES: Service[] = [
       { title: "Design exclusivo e responsivo", desc: "Layout desenvolvido do zero, com elementos visuais personalizados e interativos. Limpo, elegante e adaptado para desktop e mobile com foco na experiência do usuário." },
       { title: "Desenvolvimento e publicação", desc: "Página desenvolvida, configurada e publicada na plataforma escolhida. Pronta para receber tráfego no dia da entrega." },
       { title: "Dashboard de edição", desc: "Painel interno para você editar textos, imagens e informações sem precisar de conhecimento técnico. Autonomia total sobre o conteúdo." },
-      { title: "Integrações", desc: "Conexão com as ferramentas que o seu negócio já usa — formulários, CRM, e-mail marketing, agendamento e o que mais fizer sentido." },
-      { title: "Imagens e ferramentas licenciadas", desc: "Todas as imagens, ícones e ferramentas utilizadas possuem licença de uso. Sem atalho, sem risco." },
       { title: "Otimização de velocidade", desc: "Configuração técnica para garantir carregamento rápido e performance consistente em qualquer dispositivo." },
-      { title: "Migração e DNS", desc: "Transferência de domínio e configurações essenciais para garantir que tudo funcione desde o primeiro acesso." },
     ],
     faq: [
       { q: "Qual o prazo de entrega?", a: "Depende da complexidade do projeto. Em média, uma landing page é entregue entre 7 e 15 dias úteis após o briefing aprovado." },
@@ -121,9 +118,9 @@ export const SERVICES: Service[] = [
       { q: "Você faz a página no ar ou só o design?", a: "Entrego a página completa no ar, desenvolvida e pronta para receber tráfego. Não entrego só o design." },
       { q: "Posso pedir alterações depois da entrega?", a: "Sim. O processo inclui rodadas de revisão durante o projeto. Alterações após a entrega são avaliadas caso a caso." },
       { q: "Você integra com ferramentas de e-mail e CRM?", a: "Sim. Durante o briefing mapeamos as integrações necessárias e implementamos junto com o desenvolvimento." },
-      { q: "Qual o investimento?", a: "Landing pages a partir de R$2.500. O valor final varia de acordo com a complexidade do projeto, integrações necessárias e prazo de entrega. Me conta o seu projeto e preparo um orçamento personalizado." },
+      { q: "Qual o investimento?", a: "Landing pages a partir de R$800,00. O valor final varia de acordo com a complexidade do projeto, integrações necessárias e prazo de entrega. Me conta o seu projeto e preparo um orçamento personalizado." },
     ],
-    investmentFrom: "R$2.500",
+    investmentFrom: "R$800,00",
   },
 
   // ─────────────────────────────────────────── SITES INSTITUCIONAIS
@@ -170,13 +167,8 @@ export const SERVICES: Service[] = [
       { title: "Design exclusivo e responsivo", desc: "Layout desenvolvido do zero, limpo, elegante e adaptado para desktop e mobile. Cada página com hierarquia de informação pensada para conduzir o visitante." },
       { title: "Páginas internas segmentadas", desc: "Cada serviço, produto ou procedimento com sua própria página. Mais profundidade para o visitante e mais chances de ranquear no Google." },
       { title: "Copywriting alinhado à marca", desc: "Textos estruturados para comunicar, posicionar e converter. Cada palavra com função, cada seção com intenção." },
-      { title: "Blog integrado", desc: "Estrutura de blog pronta para você publicar conteúdo, construir autoridade e aparecer no Google de forma orgânica ao longo do tempo." },
       { title: "SEO on-page", desc: "Configuração técnica de SEO desde a entrega. Títulos, descrições, estrutura de URL, velocidade e tudo que o Google precisa para indexar corretamente." },
       { title: "Dashboard de edição", desc: "Painel interno para você editar textos, imagens e informações sem precisar de conhecimento técnico. Autonomia total sobre o conteúdo." },
-      { title: "Integrações", desc: "Conexão com as ferramentas que o seu negócio já usa — formulários, CRM, e-mail marketing, agendamento e o que mais fizer sentido." },
-      { title: "Imagens e ferramentas licenciadas", desc: "Todas as imagens, ícones e ferramentas utilizadas possuem licença de uso. Sem atalho, sem risco." },
-      { title: "Otimização de velocidade", desc: "Configuração técnica para garantir carregamento rápido e performance consistente em qualquer dispositivo." },
-      { title: "Migração e DNS", desc: "Transferência de domínio e configurações essenciais para garantir que tudo funcione desde o primeiro acesso." },
     ],
     faq: [
       { q: "Qual o prazo de entrega?", a: "Depende da complexidade e do número de páginas. Em média, um site institucional é entregue entre 15 e 30 dias úteis após o briefing aprovado." },
@@ -185,9 +177,9 @@ export const SERVICES: Service[] = [
       { q: "Posso adicionar páginas depois?", a: "Sim. O site é construído para crescer. Novas páginas podem ser adicionadas a qualquer momento." },
       { q: "O site vai aparecer no Google?", a: "O site é entregue com SEO on-page configurado, o que é a base para ranquear. O resultado orgânico cresce com o tempo, especialmente com publicação regular no blog." },
       { q: "Posso editar o conteúdo sem saber programar?", a: "Sim. O site inclui um dashboard de edição para você atualizar textos, imagens e informações sem precisar de conhecimento técnico." },
-      { q: "Qual o investimento?", a: "Sites institucionais a partir de R$7.000. O valor final varia de acordo com o número de páginas, integrações e complexidade do projeto. Me conta o seu projeto e preparo um orçamento personalizado." },
+      { q: "Qual o investimento?", a: "Sites institucionais a partir de R$1.700,00. O valor final varia de acordo com o número de páginas, integrações e complexidade do projeto. Me conta o seu projeto e preparo um orçamento personalizado." },
     ],
-    investmentFrom: "R$7.000",
+    investmentFrom: "R$1.700,00",
   },
 
   // ─────────────────────────────────────────── E-COMMERCES
@@ -236,13 +228,8 @@ export const SERVICES: Service[] = [
       { title: "Design exclusivo e responsivo", desc: "Layout desenvolvido do zero, limpo, elegante e adaptado para desktop e mobile. Cada página pensada para gerar desejo e conduzir à compra." },
       { title: "Páginas de produto otimizadas", desc: "Cada produto com página bem estruturada — fotos, descrição, variações, avaliações e chamada para ação. Tudo pensado para converter." },
       { title: "Checkout otimizado", desc: "Fluxo de compra simplificado para reduzir abandono de carrinho. Menos etapas, mais clareza, mais conversão." },
-      { title: "Integrações de pagamento", desc: "Configuração dos principais gateways de pagamento — cartão, Pix, boleto e parcelamento. Tudo funcionando desde o primeiro dia." },
-      { title: "Integrações de envio", desc: "Cálculo de frete automático, integração com transportadoras e opções de entrega configuradas para o seu modelo de negócio." },
+      { title: "Integrações de pagamento e envio", desc: "Gateways de pagamento (cartão, Pix, boleto, parcelamento) e cálculo de frete configurados e funcionando desde o primeiro dia." },
       { title: "Dashboard de gestão", desc: "Painel para gerenciar produtos, pedidos, estoque e clientes sem precisar de conhecimento técnico. Autonomia total sobre a operação." },
-      { title: "SEO on-page", desc: "Configuração técnica de SEO desde a entrega. Títulos, descrições, estrutura de URL e tudo que o Google precisa para indexar seus produtos." },
-      { title: "Imagens e ferramentas licenciadas", desc: "Todas as imagens, ícones e ferramentas utilizadas possuem licença de uso. Sem atalho, sem risco." },
-      { title: "Otimização de velocidade", desc: "Configuração técnica para garantir carregamento rápido e performance consistente em qualquer dispositivo." },
-      { title: "Migração e configuração", desc: "Transferência de domínio, migração de produtos e configurações essenciais para garantir que tudo funcione desde o primeiro acesso." },
     ],
     faq: [
       { q: "Qual o prazo de entrega?", a: "Depende da complexidade, do número de produtos e da plataforma. Em média, um e-commerce é entregue entre 15 e 30 dias úteis após o briefing aprovado." },

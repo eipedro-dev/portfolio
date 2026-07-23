@@ -3,10 +3,7 @@ import AppearTitle from "@/src/components/animation/appear-title";
 import SectionBadge from "@/src/components/section-badge";
 
 // TODO: trocar por um retrato real (B&W). Placeholder reaproveitando um asset existente.
-const PORTRAIT =
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260516_090133_c157d30b-a99a-4477-bec1-a446149ec3f2.png&w=1280&q=85";
-
-
+const PORTRAIT = "/sobre/retrato.webp";
 
 export default function About() {
   return (
@@ -78,7 +75,7 @@ export default function About() {
             <img
               src={PORTRAIT}
               alt="Retrato de Pedro Henrique"
-              className="aspect-[4/5] w-full object-cover grayscale"
+              className=" w-full object-cover"
             />
           </div>
         </div>

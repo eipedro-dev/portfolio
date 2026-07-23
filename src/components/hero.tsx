@@ -78,7 +78,7 @@ export default function Hero({
       {/* Hero content — nome à esquerda, parágrafo + CTA à direita */}
       <div className="relative z-20 mx-auto grid w-full max-w-[1440px] items-end gap-8 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:px-12 lg:pb-20">
         <div>
-          <p className="mb-4 text-[13px] tracking-wide text-gray-900 sm:mb-6 sm:text-[14px]">
+          <p className="mb-4 text-[15px] font-medium tracking-wide text-gray-900 sm:mb-6 sm:text-[18px]">
             {label}
           </p>
           <h1

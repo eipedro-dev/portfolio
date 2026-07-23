@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Hero from "@/src/components/hero";
 import Contact from "@/src/components/contact";
 import Footer from "@/src/components/Layout/footer";
@@ -97,31 +97,14 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
 
-              {/* Meta + live link */}
-              <div className="mt-10 flex items-end justify-between gap-4 border-t border-gray-200 pt-8">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-                    Ano
-                  </p>
-                  <p className="mt-2 text-[15px] font-medium text-gray-900">
-                    {project.year}
-                  </p>
-                </div>
-                {project.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-[13px] font-medium text-white transition-colors hover:bg-[#F26522]"
-                  >
-                    Ver no ar
-                    <ArrowUpRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </a>
-                )}
+              {/* Meta */}
+              <div className="mt-10 border-t border-gray-200 pt-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
+                  Ano
+                </p>
+                <p className="mt-2 text-[15px] font-medium text-gray-900">
+                  {project.year}
+                </p>
               </div>
             </div>
 

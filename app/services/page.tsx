@@ -40,12 +40,7 @@ export default function ServicesPage() {
                 className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-[#111111] p-7 sm:min-h-[380px] sm:p-9"
               >
                 {/* Background image */}
-                <img
-                  src={service.image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full object-cover opacity-70 grayscale transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
 
                 {/* Content */}
