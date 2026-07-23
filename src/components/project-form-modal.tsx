@@ -46,6 +46,8 @@ export default function ProjectFormModal() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const [service, setService] = useState("");
   const [objetivo, setObjetivo] = useState("");
@@ -77,6 +79,8 @@ export default function ProjectFormModal() {
   function reset() {
     setStep(1);
     setSent(false);
+    setSending(false);
+    setSendError(false);
     setService("");
     setObjetivo("");
     setPrazo("1-2 semanas");
@@ -101,14 +105,8 @@ export default function ProjectFormModal() {
     setStep((s) => Math.max(s - 1, 1));
   }
 
-  function submit() {
-    const nextErrors = {
-      nome: nome.trim() === "",
-      email: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email),
-    };
-    setErrors(nextErrors);
-    if (nextErrors.nome || nextErrors.email) return;
-
+  // Mensagem do WhatsApp usada como fallback caso o e-mail falhe.
+  function whatsappFallbackUrl() {
     const msg =
       `Olá, Pedro! Quero conversar sobre um projeto.\n\n` +
       `• Serviço: ${service || "Não especificado"}\n` +
@@ -118,10 +116,40 @@ export default function ProjectFormModal() {
       `Nome: ${nome}\n` +
       `E-mail: ${email}` +
       (whats ? `\nWhatsApp: ${whats}` : "");
+    return `${whatsappUrl.split("?")[0]}?text=${encodeURIComponent(msg)}`;
+  }
 
-    const base = whatsappUrl.split("?")[0];
-    window.open(`${base}?text=${encodeURIComponent(msg)}`, "_blank");
-    setSent(true);
+  async function submit() {
+    const nextErrors = {
+      nome: nome.trim() === "",
+      email: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email),
+    };
+    setErrors(nextErrors);
+    if (nextErrors.nome || nextErrors.email) return;
+
+    setSending(true);
+    setSendError(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome,
+          email,
+          whats,
+          service,
+          objetivo,
+          prazo,
+          extra,
+        }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      setSent(true);
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -195,8 +223,8 @@ export default function ProjectFormModal() {
                   Recebido!
                 </h3>
                 <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-gray-500">
-                  Abri o WhatsApp com suas respostas — é só enviar que eu te
-                  respondo em breve.
+                  Suas respostas chegaram até mim. Vou analisar e te respondo em
+                  breve.
                 </p>
                 <button
                   type="button"
@@ -414,17 +442,59 @@ export default function ProjectFormModal() {
                     <button
                       type="button"
                       onClick={submit}
-                      className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-7 py-3 text-[14px] font-medium text-white"
+                      disabled={sending}
+                      className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-7 py-3 text-[14px] font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Enviar
-                      <ArrowRight
-                        size={16}
-                        aria-hidden="true"
-                        className="transition-transform group-hover:translate-x-1"
-                      />
+                      {sending ? "Enviando..." : "Enviar"}
+                      {sending ? (
+                        <svg
+                          className="animate-spin"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                            stroke="currentColor"
+                            strokeOpacity="0.3"
+                            strokeWidth="3"
+                          />
+                          <path
+                            d="M21 12a9 9 0 0 0-9-9"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ) : (
+                        <ArrowRight
+                          size={16}
+                          aria-hidden="true"
+                          className="transition-transform group-hover:translate-x-1"
+                        />
+                      )}
                     </button>
                   )}
                 </div>
+
+                {sendError && (
+                  <p className="mt-4 text-right text-[13px] text-red-600">
+                    Não consegui enviar agora.{" "}
+                    <a
+                      href={whatsappFallbackUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline"
+                    >
+                      Falar no WhatsApp
+                    </a>
+                    .
+                  </p>
+                )}
               </>
             )}
           </div>
