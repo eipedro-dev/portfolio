@@ -22,11 +22,6 @@ const SERVICES = [
     desc: "Lojas virtuais pensadas para vender. Navegação fluida, checkout sem fricção e uma experiência que acompanha o cliente até a compra.",
   },
   {
-    slug: "branding",
-    title: "Branding",
-    desc: "Identidade visual com estratégia por trás. Marca, posicionamento e sistema visual que fazem seu negócio ser lembrado.",
-  },
-  {
     slug: "projetos-personalizados",
     title: "Projetos Personalizados",
     desc: "Cada desafio pede uma solução sob medida. Se o seu projeto foge do comum, a gente desenha o caminho juntos.",

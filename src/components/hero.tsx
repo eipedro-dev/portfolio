@@ -30,10 +30,14 @@ interface HeroProps {
 export default function Hero({
   label = "Desenvolvedor Front-end",
   headline = "PEDRO HENRIQUE",
-  paragraph = "Crio ambientes digitais imersivos que elevam sua presença virtual. Junte se a mim na redefinição da inretação digital.",
+  paragraph = "Crio ambientes digitais imersivos que elevam sua presença virtual. Junte-se a mim na redefinição da interação digital.",
   ctaLabel = "Ver projetos",
   ctaHref = "#projects",
 }: HeroProps) {
+  // Títulos curtos (nome, "Landing Pages"…) ganham escala display em
+  // caixa alta; frases longas das páginas internas mantêm a escala menor.
+  const isDisplay = headline.trim().split(/\s+/).length <= 3;
+
   return (
     <section className="relative flex min-h-dvh flex-col bg-[#EFEFEF]">
       {/* Animated shader background */}
@@ -71,21 +75,30 @@ export default function Hero({
       {/* Spacer pushes content to the bottom */}
       <div className="flex-1" />
 
-      {/* Hero content */}
-      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
-        <p className="mb-5 text-[13px] tracking-wide text-gray-900 sm:mb-8 sm:text-[14px]">
-          {label}
-        </p>
-        <h1 className="text-[clamp(1.75rem,7vw,12rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:text-[clamp(2.5rem,5vw,12rem)]">
-          {headline}
-        </h1>
-        <p className="mt-5 max-w-[600px] text-[13px] leading-[1.6] text-gray-900 sm:mt-8 sm:text-[14px]">
-          {paragraph}
-        </p>
-        <div className="mt-8 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:gap-5">
+      {/* Hero content — nome à esquerda, parágrafo + CTA à direita */}
+      <div className="relative z-20 mx-auto grid w-full max-w-[1440px] items-end gap-8 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:px-12 lg:pb-20">
+        <div>
+          <p className="mb-4 text-[13px] tracking-wide text-gray-900 sm:mb-6 sm:text-[14px]">
+            {label}
+          </p>
+          <h1
+            className={
+              isDisplay
+                ? "text-[clamp(2.5rem,11vw,4.5rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-gray-900 sm:text-[clamp(3.5rem,8.5vw,10rem)]"
+                : "text-[clamp(1.75rem,7vw,4.2rem)] font-medium leading-[1.08] tracking-[-0.03em] text-gray-900 sm:text-[clamp(2.5rem,5vw,6rem)]"
+            }
+          >
+            {headline}
+          </h1>
+        </div>
+
+        <div className="lg:max-w-sm lg:justify-self-end lg:pb-3">
+          <p className="max-w-[520px] text-[14px] leading-[1.7] text-gray-700 sm:text-[15px]">
+            {paragraph}
+          </p>
           <a
             href={ctaHref}
-            className="group flex w-fit cursor-pointer items-center gap-3 rounded-full bg-[#F26522] py-2 pl-5 pr-2 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] sm:pl-6 sm:text-[14px]"
+            className="group mt-6 flex w-fit cursor-pointer items-center gap-3 rounded-full bg-[#F26522] py-2 pl-5 pr-2 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] sm:mt-8 sm:pl-6 sm:text-[14px]"
           >
             <TextRoll>{ctaLabel}</TextRoll>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#F26522] transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-rotate-45 sm:h-8 sm:w-8">

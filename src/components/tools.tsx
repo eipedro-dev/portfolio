@@ -51,23 +51,22 @@ export default function Tools() {
           </p>
         </div>
 
-        {/* Columns */}
-        <div className="grid grid-cols-1 gap-y-12 border-t border-gray-200 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+        {/* Linhas por categoria — rótulo à esquerda, ferramentas em pills */}
+        <div className="border-t border-gray-200">
           {COLUMNS.map((column) => (
             <div
               key={column.title}
-              className="lg:border-l lg:border-gray-200 lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
+              className="grid gap-4 border-b border-gray-200 py-8 lg:grid-cols-[280px_1fr] lg:gap-10 lg:py-10"
             >
-              <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-900">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-900 lg:pt-2">
                 {column.title}
               </h3>
-              <ul className="space-y-3">
+              <ul className="flex flex-wrap gap-2 sm:gap-3">
                 {column.items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-[15px] text-gray-500 transition-colors duration-300 hover:text-gray-900"
-                  >
-                    {item}
+                  <li key={item}>
+                    <span className="inline-flex rounded-full border border-gray-300 px-4 py-2 text-[14px] text-gray-600 transition-colors duration-300 hover:border-gray-900 hover:text-gray-900 sm:px-5 sm:py-2.5 sm:text-[15px]">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -256,67 +256,6 @@ export const SERVICES: Service[] = [
     investmentFrom: "R$5.000",
   },
 
-  // ─────────────────────────────────────────── BRANDING
-  {
-    slug: "branding",
-    title: "Branding",
-    cardDesc:
-      "Identidade visual com estratégia por trás. Marca, posicionamento e sistema visual que fazem lembrar.",
-    image: IMG_B,
-    heroSubtitle:
-      "Identidade visual com estratégia precisa para o seu negócio ser lembrado.",
-    intro: [
-      "Marca não é logo. É a impressão que fica quando ninguém está olhando. Construo identidades que comunicam antes da primeira palavra.",
-      "Cada decisão visual tem um motivo. Cor, tipografia, forma — nada é escolhido por gosto, tudo é escolhido por estratégia.",
-    ],
-    benefitsIntro:
-      "Antes de comprar, o cliente sente. Uma marca bem construída faz esse sentimento trabalhar a seu favor desde o primeiro contato.",
-    benefits: [
-      { title: "Cria reconhecimento imediato", desc: "Uma identidade consistente faz seu negócio ser reconhecido em qualquer lugar. Cor, forma e tom viram memória." },
-      { title: "Justifica o seu preço", desc: "Marca forte tira você da guerra de preço. Quando a percepção de valor sobe, a objeção de custo cai." },
-      { title: "Gera confiança antes da conversa", desc: "Uma identidade profissional comunica cuidado e competência antes de qualquer argumento de venda." },
-      { title: "Unifica toda a sua comunicação", desc: "Site, redes, apresentações, embalagem. Tudo falando a mesma língua, reforçando a mesma imagem." },
-      { title: "Cresce junto com o negócio", desc: "Um sistema visual bem definido escala sem perder coerência. Novos produtos e canais nascem já alinhados." },
-    ],
-    failuresIntro:
-      "Não é falta de talento. É falta de estratégia. A maioria das marcas é montada por partes, sem um sistema que as conecte.",
-    failures: [
-      { title: "Só um logo", desc: "Um símbolo isolado não é marca. Sem sistema, cada peça parece de um negócio diferente." },
-      { title: "Sem posicionamento", desc: "Visual bonito que não diz nada. Sem uma ideia por trás, a marca não gruda." },
-      { title: "Referência copiada", desc: "Parece com o concorrente porque nasceu olhando pra ele. Diferenciação zero." },
-      { title: "Inconsistência", desc: "Cada material com uma cara. O cliente nunca constrói memória da marca." },
-      { title: "Tendência passageira", desc: "Segue a moda do momento e envelhece em um ano. Marca boa dura." },
-      { title: "Sem aplicação real", desc: "Bonito na apresentação, quebra na prática. Marca precisa funcionar no mundo real." },
-    ],
-    failuresOutro:
-      "Uma marca bem construída é um sistema, não uma imagem. Ela funciona em qualquer lugar antes de você explicar.",
-    process: [
-      { title: "Conversa inicial", desc: "Uma chamada ou troca de mensagens para entender o negócio, o momento e o objetivo. Sem formulário longo, sem burocracia." },
-      { title: "Imersão e estratégia", desc: "Mergulho no negócio, público e concorrência para definir posicionamento, personalidade e território da marca antes de desenhar qualquer coisa." },
-      { title: "Conceito visual", desc: "A ideia central da marca é traduzida em direção visual — referências, território de cor, tipografia e tom." },
-      { title: "Design da identidade", desc: "Logo, paleta, tipografia, grafismos e aplicações são desenvolvidos como um sistema coeso." },
-      { title: "Manual e entrega", desc: "Tudo organizado em um guia de uso da marca, com arquivos e diretrizes para aplicar em qualquer material." },
-    ],
-    included: [
-      { title: "Estratégia de marca", desc: "Posicionamento, personalidade e território definidos antes do primeiro traço. A base que dá sentido a todas as escolhas visuais." },
-      { title: "Logo e variações", desc: "Símbolo principal e versões para cada uso — horizontal, vertical, reduzida e monocromática." },
-      { title: "Sistema de cores", desc: "Paleta com cores principais e de apoio, definidas para funcionar em qualquer meio, do digital ao impresso." },
-      { title: "Tipografia", desc: "Seleção e hierarquia tipográfica que dão voz à marca em títulos, textos e detalhes." },
-      { title: "Grafismos e elementos", desc: "Formas, texturas e elementos de apoio que ampliam a identidade além do logo." },
-      { title: "Aplicações", desc: "A marca aplicada em materiais reais — redes sociais, apresentações, papelaria e o que fizer sentido." },
-      { title: "Manual da marca", desc: "Guia completo de uso com regras de aplicação, espaçamento e usos corretos e incorretos." },
-      { title: "Arquivos organizados", desc: "Todos os arquivos entregues em formatos abertos e finais, prontos para uso e para o futuro." },
-    ],
-    faq: [
-      { q: "Qual o prazo de entrega?", a: "Depende da profundidade do projeto. Em média, uma identidade de marca é entregue entre 15 e 30 dias úteis após o briefing aprovado." },
-      { q: "Branding é só o logo?", a: "Não. O logo é uma parte. Entrego um sistema completo — estratégia, cores, tipografia, grafismos e manual de aplicação." },
-      { q: "Já tenho um logo, posso aproveitar?", a: "Depende. Avalio o que existe e indico se faz sentido evoluir a partir dele ou reconstruir. Explico tudo no briefing." },
-      { q: "Vocês aplicam a marca no meu site também?", a: "Sim. A identidade pode ser aplicada em site, redes e qualquer material — inclusive nos meus outros serviços." },
-      { q: "Qual o investimento?", a: "Projetos de branding a partir de R$3.500. O valor final varia de acordo com o escopo e o número de aplicações. Me conta o seu projeto e preparo um orçamento personalizado." },
-    ],
-    investmentFrom: "R$3.500",
-  },
-
   // ─────────────────────────────────────────── PROJETOS PERSONALIZADOS
   {
     slug: "projetos-personalizados",
