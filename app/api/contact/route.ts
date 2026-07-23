@@ -75,9 +75,11 @@ export async function POST(request: Request) {
       </table>
     </div>`;
 
+  const isDev = process.env.NODE_ENV === "development";
+
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { data: sent, error } = await resend.emails.send({
       from,
       to,
       replyTo: email,
@@ -86,19 +88,27 @@ export async function POST(request: Request) {
       text,
     });
     if (error) {
-      console.error("Resend error:", error);
+      // Resend error tem name/message não-enumeráveis; logamos os campos.
+      const detail = `${error.name ?? "error"}: ${error.message ?? ""}`;
+      console.error("Resend error →", detail);
       return NextResponse.json(
-        { error: "Não foi possível enviar agora." },
+        {
+          error: "Não foi possível enviar agora.",
+          ...(isDev ? { detail } : {}),
+        },
         { status: 502 }
       );
     }
+    return NextResponse.json({ ok: true, ...(isDev ? { id: sent?.id } : {}) });
   } catch (e) {
-    console.error("Contact route error:", e);
+    const detail = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+    console.error("Contact route error →", detail);
     return NextResponse.json(
-      { error: "Não foi possível enviar agora." },
+      {
+        error: "Não foi possível enviar agora.",
+        ...(isDev ? { detail } : {}),
+      },
       { status: 502 }
     );
   }
-
-  return NextResponse.json({ ok: true });
 }
