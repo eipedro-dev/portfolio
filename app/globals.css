@@ -70,6 +70,49 @@ body {
   opacity: 1;
 }
 
+/* Fundo estático do hero — usado no mobile e como base enquanto o
+   shader (desktop) não monta. Reproduz a paleta do shader: faixas
+   diagonais claras + brilho alaranjado sobre o cinza da marca. */
+.hero-static-bg {
+  background:
+    radial-gradient(
+      58% 45% at 20% 26%,
+      rgba(255, 95, 3, 0.15),
+      transparent 70%
+    ),
+    radial-gradient(
+      46% 38% at 80% 10%,
+      rgba(140, 170, 255, 0.09),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.92) 0 20px,
+      rgba(238, 238, 238, 0.72) 20px 44px
+    ),
+    #efefef;
+}
+
+/* Hero shader — entra em fade após a primeira pintura */
+.hero-shader-in {
+  animation: hero-shader-fade 0.6s ease-out both;
+}
+
+@keyframes hero-shader-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shader-in {
+    animation: none;
+  }
+}
+
 /* WaveLink — underline ondulado que desliza no hover (footer do giats) */
 .wave-link {
   position: relative;

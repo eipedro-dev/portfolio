@@ -118,7 +118,9 @@ export default async function ProjectDetailPage({
                   <ProjectMediaView
                     media={media}
                     alt={`${project.title} — imagem ${i + 1}`}
-                    className="w-full object-cover"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority={i === 0}
+                    className="h-auto w-full object-cover"
                   />
                 </div>
               ))}
@@ -146,6 +148,8 @@ export default async function ProjectDetailPage({
               <ProjectMediaView
                 media={next.cover}
                 alt={next.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 380px"
                 className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900">

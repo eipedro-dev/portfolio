@@ -13,19 +13,9 @@ const neueHaas = localFont({
       style: "normal",
     },
     {
-      path: "../public/fonts/NeueHaasDisplayLightItalic.woff2",
-      weight: "300",
-      style: "italic",
-    },
-    {
       path: "../public/fonts/NeueHaasDisplayRoman.woff2",
       weight: "400",
       style: "normal",
-    },
-    {
-      path: "../public/fonts/NeueHaasDisplayRomanItalic.woff2",
-      weight: "400",
-      style: "italic",
     },
     {
       path: "../public/fonts/NeueHaasDisplayMedium.woff2",

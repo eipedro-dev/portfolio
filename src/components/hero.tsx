@@ -1,14 +1,14 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
-import {
-  ChromaFlow,
-  FilmGrain,
-  FlutedGlass,
-  Shader,
-  Swirl,
-} from "shaders/react";
 import TextRoll from "@/src/components/text-roll";
+
+// Engine WebGPU pesado: fica em um chunk próprio, fora do bundle inicial.
+const HeroShader = dynamic(() => import("@/src/components/hero-shader"), {
+  ssr: false,
+});
 
 interface HeroProps {
   /** Rótulo pequeno acima do título */
@@ -38,38 +38,51 @@ export default function Hero({
   // caixa alta; frases longas das páginas internas mantêm a escala menor.
   const isDisplay = headline.trim().split(/\s+/).length <= 3;
 
+  // O engine WebGPU custa ~2s de main-thread — inviável em celular.
+  // No desktop ele monta quando a página já carregou e o browser está
+  // ocioso (nunca disputa com o LCP). No mobile fica o fundo estático,
+  // que reproduz a mesma paleta em CSS puro, sem custo de JS.
+  const [showShader, setShowShader] = useState(false);
+  useEffect(() => {
+    if (!("gpu" in navigator)) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let idleId = 0;
+    let timeoutId = 0;
+    let done = false;
+
+    const mount = () => {
+      if (done) return;
+      done = true;
+      setShowShader(true);
+    };
+
+    const start = () => {
+      // Corrida: o que vier primeiro entre "browser ocioso" e o teto de
+      // tempo. O timeout garante o fundo mesmo se a página nunca ficar
+      // ociosa (ou se requestIdleCallback for estrangulado pelo browser).
+      timeoutId = window.setTimeout(mount, 2500);
+      if (window.requestIdleCallback) {
+        idleId = window.requestIdleCallback(mount, { timeout: 3000 });
+      }
+    };
+
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+
+    return () => {
+      window.removeEventListener("load", start);
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   return (
-    <section className="relative flex min-h-dvh flex-col bg-[#EFEFEF]">
-      {/* Animated shader background */}
+    <section className="hero-static-bg relative flex min-h-dvh flex-col">
+      {/* Shader animado por cima do fundo estático (desktop, pós-load) */}
       <div className="pointer-events-none absolute inset-0 z-10">
-        <Shader
-          className="h-full w-full"
-          style={{ width: "100%", height: "100%" }}
-        >
-          <Swirl colorA="#ffffff" colorB="#f0f0f0" detail={1.7} />
-          <ChromaFlow
-            baseColor="#ffffff"
-            downColor="#ff5f03"
-            leftColor="#ff5f03"
-            rightColor="#ff5f03"
-            upColor="#ff5f03"
-            momentum={13}
-            radius={3.5}
-          />
-          <FlutedGlass
-            aberration={0.61}
-            angle={31}
-            frequency={8}
-            highlight={0.12}
-            highlightSoftness={0}
-            lightAngle={-90}
-            refraction={4}
-            shape="rounded"
-            softness={1}
-            speed={0.15}
-          />
-          <FilmGrain strength={0.05} />
-        </Shader>
+        {showShader && <HeroShader />}
       </div>
 
       {/* Spacer pushes content to the bottom */}

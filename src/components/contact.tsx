@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { site, whatsappUrl } from "@/src/lib/site";
 import AppearTitle from "@/src/components/animation/appear-title";
@@ -81,11 +82,13 @@ export default function Contact() {
     >
       <div className="mx-auto grid max-w-[1440px] items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Left: portrait + overlay */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#111111]">
-          <img
+        <div className="relative min-h-[440px] overflow-hidden rounded-3xl bg-[#111111]">
+          <Image
             src={PORTRAIT}
-            alt="Retrato de Pedro H"
-            className="h-full min-h-[440px] w-full object-cover grayscale"
+            alt="Retrato de Pedro Henrique"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover grayscale"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">

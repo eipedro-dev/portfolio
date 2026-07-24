@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import AppearTitle from "@/src/components/animation/appear-title";
 import SectionBadge from "@/src/components/section-badge";
@@ -72,10 +73,13 @@ export default function About() {
 
           {/* Direita: retrato (menor) */}
           <div className="order-1 mx-auto w-full max-w-[340px] overflow-hidden rounded-3xl lg:order-2 lg:mx-0 lg:max-w-none">
-            <img
+            <Image
               src={PORTRAIT}
               alt="Retrato de Pedro Henrique"
-              className=" w-full object-cover"
+              width={896}
+              height={1200}
+              sizes="(max-width: 1024px) 340px, 460px"
+              className="h-auto w-full object-cover"
             />
           </div>
         </div>

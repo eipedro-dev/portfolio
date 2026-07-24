@@ -44,6 +44,8 @@ export default function ProjectsPage() {
                   <ProjectMediaView
                     media={project.cover}
                     alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:opacity-100">

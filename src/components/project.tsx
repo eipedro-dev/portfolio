@@ -36,6 +36,20 @@ const SLIDES: Slide[] = [
   },
 ];
 
+/**
+ * URL otimizada pelo mesmo endpoint do next/image — evita baixar os
+ * originais de 4000px+ nos slides criados imperativamente pelo GSAP.
+ */
+function optimized(src: string, width: number, quality = 75) {
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
+}
+
+/** Largura candidata mais próxima da viewport (breakpoints do Next) */
+function pickWidth() {
+  const target = (window.innerWidth || 1080) * (window.devicePixelRatio || 1);
+  return [640, 750, 828, 1080, 1200, 1920, 2048, 3840].find((w) => w >= target) ?? 3840;
+}
+
 function createMediaElement(slide: Slide, index: number) {
   if (slide.type === "video") {
     const video = document.createElement("video");
@@ -44,13 +58,15 @@ function createMediaElement(slide: Slide, index: number) {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
+    video.preload = "metadata";
     video.setAttribute("aria-hidden", "true");
     video.className = "absolute inset-0 h-full w-full object-cover";
     return video;
   }
   const img = document.createElement("img");
-  img.src = slide.src;
+  img.src = optimized(slide.src, pickWidth());
   img.alt = `${slide.name} — slide ${index + 1}`;
+  img.decoding = "async";
   img.className = "absolute inset-0 h-full w-full object-cover";
   return img;
 }

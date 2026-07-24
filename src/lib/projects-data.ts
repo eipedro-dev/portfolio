@@ -9,6 +9,9 @@
 export interface ProjectMedia {
   src: string;
   type: "image" | "video";
+  /** Dimensões reais do arquivo — evitam CLS e alimentam o srcset */
+  width?: number;
+  height?: number;
 }
 
 export interface Project {
@@ -29,7 +32,12 @@ export interface Project {
   gallery: ProjectMedia[];
 }
 
-const img = (src: string): ProjectMedia => ({ src, type: "image" });
+const img = (src: string, width: number, height: number): ProjectMedia => ({
+  src,
+  type: "image",
+  width,
+  height,
+});
 
 export const PROJECTS: Project[] = [
   {
@@ -39,7 +47,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     summary:
       "Dashboard de gestão de projetos e tarefas — concept de produto criado no Figma.",
-    cover: img("/projetos/design/mockup-DashboardTasked.webp"),
+    cover: img("/projetos/design/mockup-DashboardTasked.webp", 4000, 3000),
     about: [
       "O Dashboard Tasked nasceu de uma pergunta simples: como uma ferramenta de gestão de tarefas pode ser poderosa sem virar mais uma fonte de ruído? Desenhei uma interface que coloca o essencial na frente e revela a complexidade só quando você precisa dela.",
       "Cada tela foi pensada para reduzir carga cognitiva — hierarquia clara, estados bem definidos e um sistema visual consistente do quadro de tarefas ao relatório de progresso.",
@@ -47,9 +55,9 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["Figma", "Design System", "Prototipagem", "UI/UX"],
     gallery: [
-      img("/projetos/design/cap1.webp"),
-      img("/projetos/design/cap2.webp"),
-      img("/projetos/design/cap3.webp"),
+      img("/projetos/design/cap1.webp", 5760, 3728),
+      img("/projetos/design/cap2.webp", 1440, 932),
+      img("/projetos/design/cap3.webp", 5760, 3728),
     ],
   },
   {
@@ -59,7 +67,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     summary:
       "Portfólio de fotógrafo com galeria elegante e foco total na experiência do usuário.",
-    cover: img("/projetos/marcosFotografo/mockup-MarcosP.webp"),
+    cover: img("/projetos/marcosFotografo/mockup-MarcosP.webp", 4096, 2730),
     about: [
       "O Marcos Paulo precisava de um portfólio à altura do trabalho dele: um espaço onde a fotografia fala mais alto que a interface. Construí uma vitrine limpa, com a imagem no centro e a navegação saindo do caminho.",
       "Transições suaves com Framer Motion, layout mobile-first e uma galeria responsiva que valoriza cada foto — do desktop ao celular.",
@@ -67,8 +75,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React", "Tailwind CSS", "Framer Motion", "Vercel"],
     gallery: [
-      img("/projetos/marcosFotografo/hero.webp"),
-      img("/projetos/marcosFotografo/cap2.webp"),
+      img("/projetos/marcosFotografo/hero.webp", 1920, 1080),
+      img("/projetos/marcosFotografo/cap2.webp", 1920, 1080),
     ],
   },
   {
@@ -78,7 +86,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     summary:
       "Site de cafeteria com história, cardápio completo e reserva de mesas.",
-    cover: img("/projetos/donnacoffee/mockup-DonnaCoffe.webp"),
+    cover: img("/projetos/donnacoffee/mockup-DonnaCoffe.webp", 4096, 2730),
     about: [
       "A Donna Coffee é uma cafeteria que queria levar para o digital a mesma sensação de aconchego do balcão. Construí um site institucional que conta a história da casa, apresenta o cardápio completo e ainda deixa o cliente reservar uma mesa.",
       "Foco em layout responsivo e uma experiência intuitiva do primeiro scroll até a reserva — do café da manhã ao fim de tarde.",
@@ -86,9 +94,9 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["HTML", "CSS", "SCSS", "JavaScript"],
     gallery: [
-      img("/projetos/donnacoffee/hero.webp"),
-      img("/projetos/donnacoffee/cap2.webp"),
-      img("/projetos/donnacoffee/cap3.webp"),
+      img("/projetos/donnacoffee/hero.webp", 1920, 1080),
+      img("/projetos/donnacoffee/cap2.webp", 1920, 1080),
+      img("/projetos/donnacoffee/cap3.webp", 1906, 992),
     ],
   },
 ];
