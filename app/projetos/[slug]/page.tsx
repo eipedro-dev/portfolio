@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import clsx from "clsx";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Hero from "@/src/components/hero";
 import Contact from "@/src/components/contact";
 import Footer from "@/src/components/Layout/footer";
 import SectionBadge from "@/src/components/section-badge";
+import ProjectCover from "@/src/components/project-cover";
 import ProjectMediaView from "@/src/components/project-media";
+import { availableGallery } from "@/src/lib/project-assets";
 import {
   getNextProject,
   getProject,
@@ -14,6 +17,9 @@ import {
 } from "@/src/lib/projects-data";
 
 type Params = { slug: string };
+
+// Só existem os projetos da lista: qualquer outro slug é 404 direto
+export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -40,6 +46,12 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   const next = getNextProject(slug);
+  const gallery = availableGallery(project);
+  const hasGallery = gallery.length > 0;
+  const meta = [
+    { label: "Ano", value: project.year },
+    ...(project.status ? [{ label: "Status", value: project.status }] : []),
+  ];
 
   return (
     <main className="grow">
@@ -66,71 +78,145 @@ export default async function ProjectDetailPage({
           </Link>
 
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_1.15fr] lg:gap-16">
-            {/* Coluna esquerda: sobre + stack + meta (sticky) */}
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionBadge number="1" label="Sobre o projeto" className="mb-8" />
-              <div className="space-y-5">
-                {project.about.map((p, i) => (
-                  <p
-                    key={i}
-                    className="text-[15px] leading-relaxed text-gray-600 sm:text-[17px]"
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-
-              {/* Stack */}
-              <div className="mt-10 border-t border-gray-200 pt-8">
-                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-                  Stack
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-gray-300 px-4 py-1.5 text-[13px] font-medium text-gray-900"
+            {/* Esquerda: sobre, stack, meta e links (sticky). Sem galeria,
+                stack e meta ocupam a coluna da direita. */}
+            <div
+              className={clsx(
+                hasGallery
+                  ? "lg:sticky lg:top-28 lg:self-start"
+                  : "grid gap-10 lg:col-span-2 lg:grid-cols-subgrid"
+              )}
+            >
+              <div>
+                <SectionBadge
+                  number="1"
+                  label="Sobre o projeto"
+                  className="mb-8"
+                />
+                <div className="space-y-5">
+                  {project.about.map((p, i) => (
+                    <p
+                      key={i}
+                      className="text-[15px] leading-relaxed text-gray-600 sm:text-[17px]"
                     >
-                      {tech}
-                    </span>
+                      {p}
+                    </p>
                   ))}
                 </div>
               </div>
 
-              {/* Meta */}
-              <div className="mt-10 border-t border-gray-200 pt-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-                  Ano
-                </p>
-                <p className="mt-2 text-[15px] font-medium text-gray-900">
-                  {project.year}
-                </p>
+              <div className={clsx(hasGallery && "mt-10")}>
+                {/* Stack */}
+                <div className="border-t border-gray-200 pt-8">
+                  <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-500">
+                    Stack
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-gray-300 px-4 py-1.5 text-[13px] font-medium text-gray-900"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Meta */}
+                <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-6 border-t border-gray-200 pt-8">
+                  {meta.map((item) => (
+                    <div key={item.label}>
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-500">
+                        {item.label}
+                      </dt>
+                      <dd className="mt-2 text-[15px] font-medium text-gray-900">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {/* Links externos */}
+                {project.links && (
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-[#F26522]"
+                      >
+                        {link.label}
+                        <ArrowUpRight
+                          size={16}
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
             {/* Coluna direita: galeria */}
-            <div className="flex flex-col gap-5 sm:gap-6">
-              {project.gallery.map((media, i) => (
-                <div
-                  key={i}
-                  className="overflow-hidden rounded-3xl bg-[#111111]"
-                >
-                  <ProjectMediaView
-                    media={media}
-                    alt={`${project.title} — imagem ${i + 1}`}
-                    sizes="(max-width: 1024px) 100vw, 55vw"
-                    priority={i === 0}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+            {hasGallery && (
+              <div className="flex flex-col gap-5 sm:gap-6">
+                {gallery.map((media, i) => (
+                  <div
+                    key={media.src}
+                    className="overflow-hidden rounded-3xl bg-[#111111]"
+                  >
+                    <ProjectMediaView
+                      media={media}
+                      alt={`${project.title} — imagem ${i + 1}`}
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
+      {/* Funcionalidades: o que existe hoje e o que está planejado */}
+      {project.features && (
+        <section className="bg-[#EFEFEF] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <SectionBadge
+              number="2"
+              label="Funcionalidades"
+              className="mb-10 sm:mb-12"
+            />
+            <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+              {project.features.map((group) => (
+                <div key={group.title}>
+                  <h2 className="text-[clamp(1.4rem,2.4vw,2rem)] font-semibold tracking-tight text-gray-900">
+                    {group.title}
+                  </h2>
+                  <ul className="mt-6 border-t border-gray-300">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="border-b border-gray-300 py-4 text-[15px] leading-relaxed text-gray-700 sm:text-[16px]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* CTA: próximo projeto */}
-      <section className="bg-[#111111] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <section data-dark className="bg-[#111111] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <Link href={`/projetos/${next.slug}`} className="group block">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -145,10 +231,8 @@ export default async function ProjectDetailPage({
               </p>
             </div>
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-black lg:w-[380px]">
-              <ProjectMediaView
-                media={next.cover}
-                alt={next.title}
-                fill
+              <ProjectCover
+                project={next}
                 sizes="(max-width: 1024px) 100vw, 380px"
                 className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105"
               />
