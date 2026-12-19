@@ -54,7 +54,6 @@ export default function ButtonLink({
   return (
     <Link
       href={href}
-      scroll={false}
       aria-label={label}
       target={target ? "_blank" : undefined}
       rel={target ? "noopener noreferrer" : undefined}

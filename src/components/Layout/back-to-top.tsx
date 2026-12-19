@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 
@@ -11,7 +12,7 @@ export default function BackToTop() {
   const pathname = usePathname();
 
   return (
-    <a
+    <Link
       href="/"
       aria-label="Voltar ao topo"
       onClick={(e) => {
@@ -35,6 +36,6 @@ export default function BackToTop() {
         aria-hidden="true"
         className="absolute translate-y-8 transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:translate-y-0"
       />
-    </a>
+    </Link>
   );
 }

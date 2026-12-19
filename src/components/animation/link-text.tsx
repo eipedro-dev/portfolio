@@ -59,8 +59,7 @@ export default function LinkText({
     <Link
       ref={linkRef}
       href={href}
-      scroll={false}
-      aria-label={`Go ${title}`}
+      aria-label={title}
       target={target ? "_blank" : undefined}
       rel={target ? "noopener noreferrer" : undefined}
       onMouseEnter={() => setInternalHover(true)}
