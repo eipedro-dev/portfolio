@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import TextRoll from "@/src/components/text-roll";
+import { onIntroDone } from "@/src/lib/intro";
 
 // Engine WebGPU pesado: fica em um chunk próprio, fora do bundle inicial.
 const HeroShader = dynamic(() => import("@/src/components/hero-shader"), {
@@ -40,8 +41,9 @@ export default function Hero({
 
   // O engine WebGPU custa ~2s de main-thread — inviável em celular.
   // No desktop ele monta quando a página já carregou e o browser está
-  // ocioso (nunca disputa com o LCP). No mobile fica o fundo estático,
-  // que reproduz a mesma paleta em CSS puro, sem custo de JS.
+  // ocioso (nunca disputa com o LCP), e só depois da introdução, para não
+  // travar a animação. No mobile fica o fundo estático, que reproduz a
+  // mesma paleta em CSS puro, sem custo de JS.
   const [showShader, setShowShader] = useState(false);
   useEffect(() => {
     if (!("gpu" in navigator)) return;
@@ -51,6 +53,7 @@ export default function Hero({
     let idleId = 0;
     let timeoutId = 0;
     let done = false;
+    let cancelIntroWait = () => {};
 
     const mount = () => {
       if (done) return;
@@ -68,11 +71,16 @@ export default function Hero({
       }
     };
 
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    const onLoad = () => {
+      cancelIntroWait = onIntroDone(start);
+    };
+
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
     return () => {
-      window.removeEventListener("load", start);
+      window.removeEventListener("load", onLoad);
+      cancelIntroWait();
       if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
       if (timeoutId) window.clearTimeout(timeoutId);
     };
@@ -90,7 +98,7 @@ export default function Hero({
 
       {/* Hero content — nome à esquerda, parágrafo + CTA à direita */}
       <div className="relative z-20 mx-auto grid w-full max-w-[1440px] items-end gap-8 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:px-12 lg:pb-20">
-        <div className="flex flex-col-reverse sm:flex-col">
+        <div data-intro-hero className="flex flex-col-reverse sm:flex-col">
           <p className="mb-0 text-[15px] font-medium tracking-wide text-gray-900 sm:text-[30px]">
             {label}
           </p>
@@ -105,7 +113,10 @@ export default function Hero({
           </h1>
         </div>
 
-        <div className="lg:max-w-sm lg:justify-self-end lg:pb-3">
+        <div
+          data-intro-hero
+          className="lg:max-w-sm lg:justify-self-end lg:pb-3"
+        >
           <p className="max-w-[520px] text-[14px] leading-[1.7] text-gray-700 sm:text-[15px]">
             {paragraph}
           </p>

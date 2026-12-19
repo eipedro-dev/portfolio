@@ -2,6 +2,7 @@
 export const site = {
   brand: "PEDRO H",
   tagline: "Web Developer",
+  role: "Desenvolvedor Front-end",
   // TODO: troque pelo seu número real (código do país + DDD + número)
   whatsappNumber: "(34) 9 9964-6334",
   email:"pedrohdev01@gmail.com",
