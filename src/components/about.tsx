@@ -10,6 +10,7 @@ export default function About() {
   return (
     <section
       id="sobre"
+      data-dark
       className="bg-[#111111] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px]">

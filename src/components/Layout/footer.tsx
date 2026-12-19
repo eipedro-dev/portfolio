@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, whatsappUrl } from "@/src/lib/site";
 import BackToTop from "@/src/components/Layout/back-to-top";
 
@@ -9,8 +10,8 @@ const COLUMNS: {
     title: "Navegação",
     links: [
       { label: "Home", href: "/" },
-      { label: "Sobre", href: "/sobre" },
-      { label: "Serviços", href: "/servicos" },
+      { label: "Sobre", href: "/#sobre" },
+      { label: "Serviços", href: "/services" },
       { label: "Projetos", href: "/projetos" },
     ],
   },
@@ -19,7 +20,6 @@ const COLUMNS: {
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/pedro-henrique-j-dev/", external: true },
       { label: "GitHub", href: "https://github.com/eipedro-dev", external: true },
-      { label: "Instagram", href: "https://www.instagram.com/eipedro.site/", external: true },
     ],
   },
   {
@@ -40,11 +40,11 @@ export default function Footer() {
           <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-8">
             {/* Brand */} 
             <div className="max-w-sm">
-              <a href="/" className="flex w-fit items-center gap-3">
+              <Link href="/" className="flex w-fit items-center gap-3">
                 <span className="text-3xl font-semibold tracking-tight text-gray-900">
                   Pedro H
                 </span>
-              </a>
+              </Link>
               <p className="mt-6 text-[14px] leading-relaxed text-gray-500">
                 Ajudo marcas a transformar ideias em experiências digitais
                 claras e envolventes — design e código em um só lugar.

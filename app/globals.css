@@ -18,6 +18,56 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+:focus-visible {
+  outline: 2px solid #f26522;
+  outline-offset: 4px;
+}
+
+/* Introdução — só existe em cena enquanto o <html> tiver data-intro
+   (ver src/lib/intro.ts). Sem JS, ou em caso de falha, nada é escondido. */
+.intro {
+  display: none;
+}
+
+[data-intro] .intro {
+  display: block;
+}
+
+[data-intro] :is([data-intro-logo], [data-intro-actions]) {
+  visibility: hidden;
+}
+
+.intro-char {
+  animation: intro-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(45ms * var(--i));
+}
+
+.intro-line {
+  animation: intro-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+
+.intro-caption {
+  animation: intro-fade 0.5s ease-out 0.45s both;
+}
+
+@keyframes intro-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* AppearByWords — revela por caractere */
 .abw .abw-char {
   display: inline-block;
@@ -70,32 +120,75 @@ body {
   opacity: 1;
 }
 
-/* Fundo estático do hero — usado no mobile e como base enquanto o
-   shader (desktop) não monta. Reproduz a paleta do shader: faixas
-   diagonais claras + brilho alaranjado sobre o cinza da marca. */
+/* Fundo do hero em CSS — o único no mobile, e a base enquanto o shader
+   (desktop) não monta. Imita o vidro canelado do shader: faixas largas a
+   31°, sombreadas de um lado e com um fio de luz na borda. As bordas são
+   suaves de propósito: a troca pelo shader precisa passar despercebida. */
 .hero-static-bg {
+  --flute: clamp(64px, 7.6vw, 150px);
+  isolation: isolate;
+  overflow: hidden;
+  background: #f6f6f6;
+}
+
+.hero-static-bg::before,
+.hero-static-bg::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Faixas: andam exatamente um período, então o loop não tem emenda */
+.hero-static-bg::before {
+  inset: 0 calc(var(--flute) * -1.2);
+  background: repeating-linear-gradient(
+    121deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(222, 222, 226, 0.5) calc(var(--flute) * 0.74),
+    rgba(255, 226, 196, 0.35) calc(var(--flute) * 0.82),
+    rgba(255, 255, 255, 0.9) calc(var(--flute) * 0.87),
+    rgba(214, 228, 255, 0.35) calc(var(--flute) * 0.93),
+    rgba(255, 255, 255, 0) var(--flute)
+  );
+  animation: hero-flutes 14s linear infinite;
+}
+
+/* Luz: apaga trechos das faixas e traz o laranja da marca */
+.hero-static-bg::after {
+  inset: -25%;
   background:
-    radial-gradient(
-      58% 45% at 20% 26%,
-      rgba(255, 95, 3, 0.15),
-      transparent 70%
-    ),
-    radial-gradient(
-      46% 38% at 80% 10%,
-      rgba(140, 170, 255, 0.09),
-      transparent 70%
-    ),
-    repeating-linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.92) 0 20px,
-      rgba(238, 238, 238, 0.72) 20px 44px
-    ),
-    #efefef;
+    radial-gradient(34% 26% at 34% 38%, rgba(255, 95, 3, 0.12), transparent),
+    radial-gradient(40% 24% at 62% 34%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(38% 26% at 36% 66%, rgba(255, 255, 255, 0.9), transparent);
+  animation: hero-light 18s ease-in-out infinite alternate;
+}
+
+/* 1 / cos(31°): um período medido na horizontal */
+@keyframes hero-flutes {
+  to {
+    transform: translate3d(calc(var(--flute) * 1.16663), 0, 0);
+  }
+}
+
+@keyframes hero-light {
+  from {
+    transform: translate3d(-6%, -3%, 0);
+  }
+  to {
+    transform: translate3d(8%, 5%, 0);
+  }
+}
+
+/* O shader cobre tudo: não gasta GPU com o que ninguém vê */
+.hero-static-bg:has(.hero-shader-in)::before,
+.hero-static-bg:has(.hero-shader-in)::after {
+  animation-play-state: paused;
 }
 
 /* Hero shader — entra em fade após a primeira pintura */
 .hero-shader-in {
-  animation: hero-shader-fade 0.6s ease-out both;
+  animation: hero-shader-fade 1.4s ease-in-out both;
 }
 
 @keyframes hero-shader-fade {
@@ -108,6 +201,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-static-bg::before,
+  .hero-static-bg::after,
   .hero-shader-in {
     animation: none;
   }
@@ -140,6 +235,39 @@ body {
 /* Poppr menu (SplitText chars) */
 .poppr-char {
   will-change: transform, opacity;
+}
+
+/* Capa tipográfica — projetos que ainda não têm imagem */
+.cover-type {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background:
+    radial-gradient(
+      75% 95% at 100% 100%,
+      rgba(242, 101, 34, 0.34),
+      transparent 70%
+    ),
+    #141414;
+}
+
+.cover-type span {
+  position: absolute;
+  bottom: 7cqh;
+  left: 4cqw;
+  font-size: 21cqw;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* No slider o título já está em cena: o nome vira textura */
+.projects-slider .cover-type span {
+  color: rgba(255, 255, 255, 0.09);
 }
 
 /* Projects slider (SplitText lines) */

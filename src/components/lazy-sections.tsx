@@ -1,15 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import dynamic from "next/dynamic";
+import type { ProjectSlide } from "@/src/lib/project-assets";
 
 /**
  * Seções pesadas (GSAP + ScrollTrigger) que ficam bem abaixo da dobra.
  *
  * Elas são carregadas sob demanda, quando o usuário se aproxima —
  * assim o JS delas não entra na hidratação inicial, que é o que
- * segurava a pintura do hero (LCP). O placeholder reserva a mesma
- * altura, então não há deslocamento de layout (CLS = 0).
+ * segurava a pintura do hero (LCP). O espaço final fica reservado desde
+ * o início: nada se desloca quando elas carregam, e as animações de
+ * scroll das seções abaixo continuam medindo a posição certa.
  */
 
 const Projects = dynamic(() => import("@/src/components/project"), {
@@ -23,10 +31,13 @@ const Introducing = dynamic(() => import("@/src/components/Introducing"), {
 /** Monta os filhos quando a área entra na "zona de aproximação". */
 function OnApproach({
   children,
-  placeholder,
+  className,
+  style,
 }: {
   children: ReactNode;
-  placeholder: ReactNode;
+  /** Altura mínima e fundo do espaço reservado */
+  className: string;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
@@ -49,22 +60,33 @@ function OnApproach({
     return () => io.disconnect();
   }, [show]);
 
-  return <div ref={ref}>{show ? children : placeholder}</div>;
+  return (
+    <div ref={ref} className={className} style={style}>
+      {show && children}
+    </div>
+  );
 }
 
-export function ProjectsSection() {
+/** Os slides vêm do servidor: os dados dos projetos não entram no JS. */
+export function ProjectsSection({ slides }: { slides: ProjectSlide[] }) {
   return (
-    <OnApproach placeholder={<div className="h-svh w-full bg-[#0f0f0f]" />}>
-      <Projects />
-    </OnApproach>
+    <div id="projects" data-dark>
+      {/* Com movimento, o pin do slider soma uma tela de scroll por slide */}
+      <OnApproach
+        className="min-h-svh bg-[#0f0f0f] motion-safe:min-h-(--pinned)"
+        style={
+          { "--pinned": `${(slides.length + 1) * 100}svh` } as CSSProperties
+        }
+      >
+        <Projects slides={slides} />
+      </OnApproach>
+    </div>
   );
 }
 
 export function IntroducingSection() {
   return (
-    <OnApproach
-      placeholder={<div className="h-[250svh] w-full bg-[#EFEFEF]" />}
-    >
+    <OnApproach className="min-h-[250svh] bg-[#EFEFEF]">
       <Introducing />
     </OnApproach>
   );

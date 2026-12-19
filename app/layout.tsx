@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/src/components/Layout/header";
+import Intro from "@/src/components/Layout/intro";
 import PageTransition from "@/src/components/Layout/page-transition";
+import { introScript } from "@/src/lib/intro";
 import "./globals.css";
 
 const neueHaas = localFont({
@@ -31,9 +33,9 @@ const neueHaas = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Pero H — Web Developer",
+  title: "Pedro H — Desenvolvedor Front-end",
   description:
-    "We craft digital experiences for brands ready to dominate their category online.",
+    "Portfólio de Pedro Henrique, desenvolvedor front-end. Sites, landing pages e aplicações web com design limpo e código eficiente.",
 };
 
 export default function RootLayout({
@@ -42,10 +44,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-Br" className={`${neueHaas.variable} h-full antialiased`}>
+    // suppressHydrationWarning: o script abaixo marca o <html> antes do React
+    <html
+      lang="pt-BR"
+      className={`${neueHaas.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <Header />
         {children}
+        <Intro />
         <PageTransition />
       </body>
     </html>

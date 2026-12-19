@@ -42,49 +42,47 @@ export default function TextOpacity({
       // DENTRO do scope (e o trigger costuma ser um ancestral).
       const triggerEl = (trigger && document.querySelector(trigger)) || null;
 
-      const split = new SplitText(element, { type: "words" });
+      // Acessibilidade: com movimento reduzido o texto fica como está, legível.
+      // O matchMedia acompanha a preferência se ela mudar com a página aberta.
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const split = new SplitText(element, { type: "words" });
 
-      // Acessibilidade: sem animação, texto legível de imediato.
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(split.words, { opacity: 1 });
+        split.words.forEach((word) => gsap.set(word, { opacity: 0 }));
+
+        gsap.fromTo(
+          split.words,
+          {
+            willChange: "opacity, transform",
+            z: () => gsap.utils.random(500, 950),
+            opacity: 0,
+            xPercent: () => gsap.utils.random(-100, 100),
+            yPercent: () => gsap.utils.random(-10, 10),
+            rotationX: () => gsap.utils.random(-90, 90),
+          },
+          {
+            ease: "expo",
+            opacity: 1,
+            rotationX: 0,
+            rotationY: 0,
+            xPercent: 0,
+            yPercent: 0,
+            z: 0,
+            scrollTrigger: {
+              trigger: triggerEl ?? element,
+              start: triggerEl ? "top top" : "top 85%",
+              end: triggerEl ? "bottom bottom" : "bottom 55%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+            stagger: {
+              each: 0.006,
+              from: "random",
+            },
+          }
+        );
+
         return () => split.revert();
-      }
-
-      split.words.forEach((word) => gsap.set(word, { opacity: 0 }));
-
-      gsap.fromTo(
-        split.words,
-        {
-          willChange: "opacity, transform",
-          z: () => gsap.utils.random(500, 950),
-          opacity: 0,
-          xPercent: () => gsap.utils.random(-100, 100),
-          yPercent: () => gsap.utils.random(-10, 10),
-          rotationX: () => gsap.utils.random(-90, 90),
-        },
-        {
-          ease: "expo",
-          opacity: 1,
-          rotationX: 0,
-          rotationY: 0,
-          xPercent: 0,
-          yPercent: 0,
-          z: 0,
-          scrollTrigger: {
-            trigger: triggerEl ?? element,
-            start: triggerEl ? "top top" : "top 85%",
-            end: triggerEl ? "bottom bottom" : "bottom 55%",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-          stagger: {
-            each: 0.006,
-            from: "random",
-          },
-        }
-      );
-
-      return () => split.revert();
+      });
     },
     { scope: containerRef, dependencies: [trigger] }
   );

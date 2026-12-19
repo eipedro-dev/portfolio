@@ -9,6 +9,7 @@ import {
   IntroducingSection,
   ProjectsSection,
 } from "@/src/components/lazy-sections";
+import { getFeaturedSlides } from "@/src/lib/project-assets";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
       <Hero />
       <About />
       <Tools />
-      <ProjectsSection />
+      <ProjectsSection slides={getFeaturedSlides()} />
       <Services />
       <Partners />
       <IntroducingSection />

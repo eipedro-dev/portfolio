@@ -171,7 +171,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Investimento */}
-      <section className="bg-[#111111] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section data-dark className="bg-[#111111] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <SectionBadge

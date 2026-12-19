@@ -1,11 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { site, whatsappUrl } from "@/src/lib/site";
+import {
+  CLOSE_BULGE,
+  CLOSE_HIDDEN,
+  CLOSE_START,
+  CURTAIN_VIEWBOX,
+  OPEN_BULGE,
+  OPEN_FULL,
+  OPEN_HIDDEN,
+} from "@/src/lib/curtain";
 import LinkText from "@/src/components/animation/link-text";
 import WaveLink from "@/src/components/animation/wave-link";
 
@@ -24,16 +34,6 @@ function SocialIcon({ children }: { children: React.ReactNode }) {
     >
       {children}
     </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <SocialIcon>
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </SocialIcon>
   );
 }
 
@@ -58,11 +58,6 @@ function GithubIcon() {
 
 const SOCIALS = [
   {
-    label: "Instagram",
-    href: "https://www.instagram.com/eipedro.site/",
-    icon: InstagramIcon,
-  },
-  {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/pedro-henrique-j-dev/",
     icon: LinkedinIcon,
@@ -82,21 +77,10 @@ const LINKS = [
   { label: "Contato", href: "#contato" },
 ];
 
-// SVG curtain geometry (viewBox 1131 x 861, preserveAspectRatio="none")
-const W = 1131;
-const H = 861;
-const CX = W / 2;
-
-const OPEN_HIDDEN = `M${W},0 Q${CX},0 0,0 L0,0 L${W},0 Z`;
-const OPEN_BULGE = `M${W},345 Q${CX},620 0,345 L0,0 L${W},0 Z`;
-const OPEN_FULL = `M${W},${H} Q${CX},${H} 0,${H} L0,0 L${W},0 Z`;
-const CLOSE_START = `M${W},0 Q${CX},0 0,0 L0,${H} L${W},${H} Z`;
-const CLOSE_BULGE = `M${W},350 Q${CX},130 0,350 L0,${H} L${W},${H} Z`;
-const CLOSE_HIDDEN = `M${W},${H} Q${CX},${H} 0,${H} L0,${H} L${W},${H} Z`;
-
 export default function Header() {
   const pathname = usePathname();
   const scope = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuBgRef = useRef<SVGPathElement>(null);
   const toggleMenuRef = useRef<HTMLSpanElement>(null);
@@ -108,6 +92,7 @@ export default function Header() {
   const contactRelsRef = useRef({ relX: 0, relY: 0 });
 
   const stateRef = useRef({ isOpen: false, isAnimating: false });
+  const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const splitsRef = useRef<SplitText[]>([]);
 
   const { contextSafe } = useGSAP(
@@ -149,11 +134,8 @@ export default function Header() {
       delay: 0.25,
     });
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        stateRef.current.isAnimating = false;
-      },
-    });
+    const tl = gsap.timeline();
+    openTlRef.current = tl;
 
     tl.to(menuBgRef.current, {
       duration: 0.5,
@@ -163,6 +145,10 @@ export default function Header() {
       duration: 0.5,
       attr: { d: OPEN_FULL },
       ease: "power4.out",
+      // Cortina no lugar: já dá para fechar, sem esperar o elástico das letras
+      onComplete: () => {
+        stateRef.current.isAnimating = false;
+      },
     });
 
     tl.to(
@@ -205,6 +191,7 @@ export default function Header() {
   const closeMenu = () => {
     const menu = menuRef.current!;
     const links = linksColRef.current!.querySelectorAll("a");
+    openTlRef.current?.kill();
     menu.setAttribute("aria-hidden", "true");
     toggleButtonRef.current!.setAttribute("aria-expanded", "false");
 
@@ -252,23 +239,27 @@ export default function Header() {
     });
   };
 
-  const handleToggle = contextSafe(() => {
+  // contextSafe é aplicado no evento (e não no render) para registrar os
+  // tweens no contexto sem ler refs durante a renderização.
+  const handleToggle = () => {
     if (stateRef.current.isAnimating) return;
     stateRef.current.isAnimating = true;
     stateRef.current.isOpen = !stateRef.current.isOpen;
-    if (stateRef.current.isOpen) {
-      openMenu();
-    } else {
-      closeMenu();
-    }
-  });
+    contextSafe(stateRef.current.isOpen ? openMenu : closeMenu)();
+  };
 
-  const handleLinkClick = contextSafe(() => {
+  const handleLinkClick = () => {
     if (stateRef.current.isAnimating || !stateRef.current.isOpen) return;
-    stateRef.current.isAnimating = true;
-    stateRef.current.isOpen = false;
-    closeMenu();
-  });
+    handleToggle();
+  };
+
+  // Esc fecha o menu e devolve o foco ao botão que o abriu
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "Escape" || !stateRef.current.isOpen) return;
+    if (stateRef.current.isAnimating) return;
+    handleToggle();
+    toggleButtonRef.current?.focus();
+  };
 
   // Ao trocar de rota (enquanto a transição de página cobre a tela),
   // fecha o menu instantaneamente para a página nova chegar limpa.
@@ -278,6 +269,7 @@ export default function Header() {
     const menu = menuRef.current;
     if (!menu) return;
 
+    openTlRef.current?.kill();
     gsap.killTweensOf([
       menuBgRef.current,
       toggleMenuRef.current,
@@ -304,53 +296,88 @@ export default function Header() {
 
     stateRef.current.isOpen = false;
     stateRef.current.isAnimating = false;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  // O logo fica branco enquanto uma seção escura (data-dark) passa atrás dele.
+  // A área observada é só a faixa da tela na altura do logo.
+  useEffect(() => {
+    const bar = barRef.current;
+    const under = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) =>
+          entry.isIntersecting
+            ? under.add(entry.target)
+            : under.delete(entry.target)
+        );
+        bar?.toggleAttribute("data-on-dark", under.size > 0);
+      },
+      { rootMargin: "-5% 0px -94% 0px" }
+    );
+
+    bar?.removeAttribute("data-on-dark");
+    document
+      .querySelectorAll("[data-dark]")
+      .forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, [pathname]);
 
   // Preenchimento do "Entre em contato" nasce do ponto de entrada do cursor
-  const handleContactEnter = contextSafe(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      const pill = e.currentTarget;
-      const ball = contactBallRef.current;
-      if (!ball) return;
+  const handleContactEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const pill = e.currentTarget;
+    const ball = contactBallRef.current;
+    if (!ball) return;
 
-      const rect = pill.getBoundingClientRect();
-      const isTop = e.clientY < rect.top + rect.height / 2;
-      const relX =
-        ((e.pageX - (rect.left + window.scrollX)) / rect.width) * 100;
-      const relY = isTop ? 0 : 100;
+    const rect = pill.getBoundingClientRect();
+    const isTop = e.clientY < rect.top + rect.height / 2;
+    const relX = ((e.pageX - (rect.left + window.scrollX)) / rect.width) * 100;
+    const relY = isTop ? 0 : 100;
 
-      contactRelsRef.current = { relX, relY };
-      gsap.set(ball, { top: `${relY}%`, left: `${relX}%` });
-    }
-  );
+    contactRelsRef.current = { relX, relY };
+    contextSafe(() =>
+      gsap.set(ball, { top: `${relY}%`, left: `${relX}%` })
+    )();
+  };
 
-  const handleContactLeave = contextSafe(() => {
+  const handleContactLeave = () => {
     const ball = contactBallRef.current;
     if (!ball) return;
     const { relX, relY } = contactRelsRef.current;
-    gsap.to(ball, {
-      duration: 0.6,
-      top: `${relY}%`,
-      left: `${relX}%`,
-      ease: "power2.out",
-    });
-  });
+    contextSafe(() =>
+      gsap.to(ball, {
+        duration: 0.6,
+        top: `${relY}%`,
+        left: `${relX}%`,
+        ease: "power2.out",
+      })
+    )();
+  };
 
   return (
-    <div ref={scope} className="pointer-events-none fixed inset-0 z-50">
+    <div
+      ref={scope}
+      onKeyDown={handleKeyDown}
+      className="pointer-events-none fixed inset-0 z-50"
+    >
       {/* Top bar: wordmark + pills (stays above the menu overlay) */}
-      <header className="absolute left-0 right-0 top-0 z-20 py-5 lg:py-7">
+      <header
+        ref={barRef}
+        className="group/bar absolute left-0 right-0 top-0 z-20 py-5 lg:py-7"
+      >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a
+          <Link
             href="/"
+            data-intro-logo
             aria-label="Pedro H — home"
-            className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 sm:text-[34px]"
+            className="pointer-events-auto text-[26px] font-bold uppercase leading-none tracking-tight text-gray-900 transition-colors duration-300 group-[[data-on-dark]:not(:has([aria-expanded=true]))]/bar:text-white sm:text-[34px]"
           >
             PEDRO H
-          </a>
+          </Link>
 
-          <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
+          <div
+            data-intro-actions
+            className="pointer-events-auto flex items-center gap-3 sm:gap-4"
+          >
           <a
             href={whatsappUrl}
             target="_blank"
@@ -410,7 +437,7 @@ export default function Header() {
         {/* Morphing curtain background */}
         <svg
           className="absolute left-0 top-0 z-[-1] h-full w-full"
-          viewBox="0 0 1131 861"
+          viewBox={CURTAIN_VIEWBOX}
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
